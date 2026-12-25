@@ -10,7 +10,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react'
 
 export const metadata: Metadata = buildMetadata(
   '/services/mobile-app-development',
-  'White Label Mobile App Development for Agencies | BBS',
+  'White-Label Mobile App Development',
   'White label mobile app development for agencies. React Native and native iOS/Android, from MVP to store launch, delivered under your brand.'
 )
 

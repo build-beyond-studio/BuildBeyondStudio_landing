@@ -10,7 +10,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react'
 
 export const metadata: Metadata = buildMetadata(
   '/services/app-integrations',
-  'White Label App Integrations for Agencies | BBS',
+  'White-Label App Integrations',
   'White label API and app integration services for agency clients. We connect CRMs, payments, databases, and third-party tools under your brand.'
 )
 

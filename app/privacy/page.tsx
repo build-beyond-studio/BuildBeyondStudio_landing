@@ -5,11 +5,9 @@ import Link from 'next/link'
 import { buildMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = buildMetadata('/privacy', {
-  title: 'Privacy Policy | Build Beyond Studio',
+  title: 'Privacy Policy',
   description: 'Privacy policy for Build Beyond Studio. Learn how we handle agency partner data, client confidentiality, data retention, and technical credentials.',
   openGraph: {
-    title: 'Privacy Policy | Build Beyond Studio',
-    description: 'Privacy policy for Build Beyond Studio. Learn how we handle agency partner data, client confidentiality, data retention, and technical credentials.',
     type: 'website',
   },
 })

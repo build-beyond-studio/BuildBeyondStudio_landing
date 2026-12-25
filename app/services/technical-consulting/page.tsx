@@ -8,7 +8,7 @@ import FAQSection from '@/components/FAQSection';
 
 export const metadata: Metadata = buildMetadata(
   '/services/technical-consulting',
-  'White Label Technical Consulting for Agencies | BBS',
+  'White-Label Technical Consulting',
   'Bring in senior technical expertise without hiring. White label consulting on architecture, platform choice, and project scoping.'
 )
 

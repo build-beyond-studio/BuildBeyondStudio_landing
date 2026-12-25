@@ -5,11 +5,9 @@ import FAQSection from '@/components/FAQSection'
 import { buildMetadata } from '@/lib/metadata'
 
 export const metadata = buildMetadata('/how-we-partner', {
-  title: "How White Label Delivery Works for Agencies | BBS",
+  title: "How White-Label Delivery Works",
   description: "See how BBS works behind your agency brand: brief, fixed quote, sprint delivery, QA, handover and support, with NDA before any project details.",
   openGraph: {
-    title: "How White Label Delivery Works for Agencies | BBS",
-    description: "See how BBS works behind your agency brand: brief, fixed quote, sprint delivery, QA, handover and support, with NDA before any project details.",
     type: "website",
   },
 })

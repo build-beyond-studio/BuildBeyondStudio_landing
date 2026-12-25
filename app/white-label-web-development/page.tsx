@@ -9,8 +9,8 @@ import FAQSection, { FAQItem } from '@/components/FAQSection'
 
 export const metadata: Metadata = buildMetadata(
   '/white-label-web-development',
-  'White Label Web Development Services for Agencies | BBS',
-  'White label web development for agencies in India. BBS builds websites, stores, portals and web apps under your brand, under NDA, with full IP handover.'
+  'White-Label Web Development for Agencies',
+  'White-label web development for agencies in India and the UK. Next.js sites, stores and apps under your brand. NDA first, full IP handover.'
 )
 
 const serviceSchema = {

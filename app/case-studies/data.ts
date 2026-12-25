@@ -1,6 +1,7 @@
 export interface CaseStudy {
   slug: string;
   client: string;
+  metaTitle?: string;
   founder: string;
   founderRole: string;
   city: string;
@@ -22,6 +23,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'techtastefood',
     client: 'TechTasteFood & FranFirst',
+    metaTitle: 'TechTasteFood & FranFirst: +₹75K/mo',
     founder: 'Sarthak',
     founderRole: 'Founder',
     city: 'New Delhi',

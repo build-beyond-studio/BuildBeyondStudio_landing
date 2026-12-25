@@ -10,7 +10,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react'
 
 export const metadata: Metadata = buildMetadata(
   '/services/ui-ux-design',
-  'White Label UI UX Design for Agencies | BBS',
+  'White-Label UI/UX Design for Agencies',
   'White label UI UX design for agencies and studios. User flows, wireframes, design systems, prototypes, and developer ready screens.'
 )
 

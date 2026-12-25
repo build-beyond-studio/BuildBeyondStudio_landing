@@ -11,11 +11,9 @@ import Link from 'next/link';
 import { buildMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = buildMetadata('/our-work', {
-  title: "Selected Builds: Websites, Stores and Tracking | BBS",
+  title: "Selected Builds: Web, Stores & Tracking",
   description: "Selected website, ecommerce and tracking work from Build Beyond Studio, the white-label engineering partner for marketing agencies.",
   openGraph: {
-    title: "Selected Builds: Websites, Stores and Tracking | BBS",
-    description: "Selected website, ecommerce and tracking work from Build Beyond Studio, the white-label engineering partner for marketing agencies.",
     type: "website",
   },
 });

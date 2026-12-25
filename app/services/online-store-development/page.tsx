@@ -10,7 +10,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react'
 
 export const metadata: Metadata = buildMetadata(
   '/services/online-store-development',
-  'White Label Ecommerce Development for Agencies | BBS',
+  'White-Label Ecommerce Development',
   'White label ecommerce development for agencies, including Shopify, headless stores, integrations, tracking, testing, launch, and handover.'
 )
 

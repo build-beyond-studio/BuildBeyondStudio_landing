@@ -7,11 +7,9 @@ import { FaLinkedin } from 'react-icons/fa'
 import { buildMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = buildMetadata('/about', {
-  title: "About Build Beyond Studio | Founder and Team | BBS",
+  title: "About Us: Founder and Team",
   description: "Meet Ankush Kumar Gupta and the Build Beyond Studio team, the white-label engineering partner for marketing agencies, based in Ambikapur, Chhattisgarh.",
   openGraph: {
-    title: "About Build Beyond Studio | Founder and Team | BBS",
-    description: "Meet Ankush Kumar Gupta and the Build Beyond Studio team, the white-label engineering partner for marketing agencies, based in Ambikapur, Chhattisgarh.",
     type: "website",
   },
 })

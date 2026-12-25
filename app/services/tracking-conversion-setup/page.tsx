@@ -10,7 +10,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react'
 
 export const metadata: Metadata = buildMetadata(
   '/services/tracking-conversion-setup',
-  'White Label Conversion Tracking Setup for Agencies | BBS',
+  'White-Label Conversion Tracking Setup',
   'White label GA4, tag management, Meta Conversions API, server side tracking, ecommerce events, testing, and handover for agency clients.'
 )
 

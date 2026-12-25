@@ -5,11 +5,9 @@ import Link from 'next/link'
 import { buildMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = buildMetadata('/terms', {
-  title: 'Terms of Service | Build Beyond Studio',
+  title: 'Terms of Service',
   description: 'Terms of service for Build Beyond Studio. Understand our IP ownership, partnership frameworks, change policies, and service terms.',
   openGraph: {
-    title: 'Terms of Service | Build Beyond Studio',
-    description: 'Terms of service for Build Beyond Studio. Understand our IP ownership, partnership frameworks, change policies, and service terms.',
     type: 'website',
   },
 })

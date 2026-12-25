@@ -9,18 +9,9 @@ import { buildMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = buildMetadata(
   '/white-label-web-development',
-  'White-Label Web Development for Marketing Agencies India',
+  'White-Label Web Dev for Agencies India',
   'Offer premium web development without hiring developers. BBS builds everything under your agency brand — NDA-first with full IP ownership.',
   {
-    keywords: [
-      'white label web development',
-      'white label web development India',
-      'white label MERN stack',
-      'web development for marketing agencies',
-      'agency development partner India',
-      'outsource web development agency',
-      'Build Beyond Studio white label',
-    ],
     openGraph: {
       type: 'website',
       locale: 'en_IN',

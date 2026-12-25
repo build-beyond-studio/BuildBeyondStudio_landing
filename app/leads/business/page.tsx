@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import LeadFunnel from '@/components/leads/LeadFunnel';
 
 export const metadata: Metadata = {
-  title: 'Business growth enquiry | Build Beyond Studio',
+  title: 'Business growth enquiry',
   description: 'Tell us about your business and discover your growth opportunity gap.',
   robots: {
     index: false,

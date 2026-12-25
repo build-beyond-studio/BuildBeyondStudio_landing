@@ -6,7 +6,7 @@ import TrackedLink from '@/components/TrackedLink'
 import { buildBreadcrumbSchema, buildMetadata } from '@/lib/metadata'
 
 export const metadata = buildMetadata('/services/google-meta-ads', {
-  title: "White Label PPC Management for Agencies | Build Beyond Studio",
+  title: "White-Label PPC Management for Agencies",
   description: "Outsource Google and Meta PPC management to BBS. We handle setup, tracking, optimization and reporting while your agency owns the client relationship.",
 })
 

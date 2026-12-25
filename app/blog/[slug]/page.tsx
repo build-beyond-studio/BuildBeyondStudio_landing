@@ -12,6 +12,7 @@ interface BlogPost {
   id: number;
   slug: string;
   title: string;
+  metaTitle?: string;
   description: string;
   date: string;
   featuredImage: string;
@@ -50,10 +51,9 @@ export async function generateMetadata({
 
   return buildMetadata(
     `/blog/${blog.slug}`,
-    blog.title,
+    blog.metaTitle ?? blog.title,
     blog.description,
     {
-      keywords: blog.keywords.join(', '),
       authors: [
         {
           name: 'Build Beyond Studio',
@@ -61,8 +61,6 @@ export async function generateMetadata({
         },
       ],
       openGraph: {
-        title: blog.title,
-        description: blog.description,
         type: 'article',
         images: [
           {
@@ -78,8 +76,6 @@ export async function generateMetadata({
       },
       twitter: {
         card: 'summary_large_image',
-        title: blog.title,
-        description: blog.description,
         images: [blog.featuredImage],
       },
       robots: {

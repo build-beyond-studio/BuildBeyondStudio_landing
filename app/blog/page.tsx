@@ -8,18 +8,16 @@ import blogs from '@/data/blogs.json';
 import { buildBreadcrumbSchema, buildMetadata } from '@/lib/metadata';
 
 export const metadata: Metadata = buildMetadata('/blog', {
-  title: 'White Label Development Guides for Agencies | BBS Blog',
+  title: 'White-Label Guides for Agencies',
   description: 'Guides on white label development, pricing, and scaling a marketing agency\'s technical delivery without hiring developers.',
   openGraph: {
-    title: 'White Label Development Guides for Agencies | BBS Blog',
-    description: 'Guides on white label development, pricing, and scaling a marketing agency\'s technical delivery without hiring developers.',
     type: 'website',
     images: [
       {
         url: 'https://buildbeyondstudio.com/og-blog.png',
         width: 1200,
         height: 630,
-        alt: 'BBS Blog — Insights for Marketing Agencies',
+        alt: 'White-Label Guides for Agencies — Build Beyond Studio',
       },
     ],
   },

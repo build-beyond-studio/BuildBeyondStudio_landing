@@ -12,14 +12,9 @@ import FAQSection from '@/components/FAQSection';
 
 export const metadata: Metadata = buildMetadata(
   '/',
-  'Technical Growth Partner for Marketing Agencies | BBS',
+  'Tech Partner for Marketing Agencies',
   'A dedicated technical partner built for marketing agencies. We handle the build, you keep the client, the brand, and the margin.',
   {
-    keywords: [
-      'white label web development for marketing agencies',
-      'web development partner for agencies India',
-      'outsource web development agency India',
-    ],
     openGraph: {
       locale: 'en_IN',
     },

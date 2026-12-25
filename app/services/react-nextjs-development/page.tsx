@@ -6,11 +6,9 @@ import FAQSection from '@/components/FAQSection'
 import { buildBreadcrumbSchema, buildMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = buildMetadata('/services/react-nextjs-development', {
-  title: "React & Next.js Development for Marketing Agencies | BBS",
+  title: "React & Next.js Dev for Agencies",
   description: "White-label React and Next.js engineering for marketing agencies. Production-grade server-side rendering, App Router architecture, and full IP handover.",
   openGraph: {
-    title: "React & Next.js Development for Marketing Agencies | BBS",
-    description: "White-label React and Next.js engineering for marketing agencies. Production-grade server-side rendering, App Router architecture, and full IP handover.",
     type: "website",
   },
 })

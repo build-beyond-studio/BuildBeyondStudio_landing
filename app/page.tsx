@@ -18,13 +18,15 @@ import VideoPopup from "@/components/VideoPopup";
 import { HOMEPAGE_FAQS } from "@/lib/homepage-faqs";
 
 export const metadata: Metadata = buildMetadata('/', {
-  title: "Build Beyond Studio | White Label Partner for Marketing Agencies",
+  title: {
+    absolute: "Build Beyond Studio — White-Label Dev Partner for Agencies",
+  },
   description:
-    "BBS is the white-label engineering team for marketing agencies in India. Custom web builds, DevOps and tracking delivered under your brand.",
+    "White-label development partner for agencies in India and the UK. Custom builds, headless stores and tracking under your brand. NDA first, full IP handover.",
   openGraph: {
-    title: "Build Beyond Studio: White Label Development Partner for Agencies",
+    title: "Build Beyond Studio — White-Label Dev Partner for Agencies",
     description:
-      "BBS is the white-label engineering team for marketing agencies in India. Custom web builds, DevOps and tracking delivered under your brand.",
+      "White-label development partner for agencies in India and the UK. Custom builds, headless stores and tracking under your brand. NDA first, full IP handover.",
     type: "website",
     siteName: "Build Beyond Studio",
     images: [
@@ -32,15 +34,15 @@ export const metadata: Metadata = buildMetadata('/', {
         url: "https://buildbeyondstudio.com/og-home.png",
         width: 1200,
         height: 630,
-        alt: "Build Beyond Studio: White Label Development Partner for Agencies",
+        alt: "Build Beyond Studio — White-Label Dev Partner for Agencies",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Build Beyond Studio: White Label Development Partner for Agencies",
+    title: "Build Beyond Studio — White-Label Dev Partner for Agencies",
     description:
-      "BBS is the white-label engineering team for marketing agencies in India. Custom web builds, DevOps and tracking delivered under your brand.",
+      "White-label development partner for agencies in India and the UK. Custom builds, headless stores and tracking under your brand. NDA first, full IP handover.",
     images: ["https://buildbeyondstudio.com/og-home.png"],
   },
 });

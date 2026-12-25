@@ -5,11 +5,9 @@ import Link from 'next/link'
 import { buildMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = buildMetadata('/ambikapur', {
-  title: "Web Development Company in Ambikapur, Chhattisgarh | BBS",
+  title: "Web Development in Ambikapur",
   description: "Build Beyond Studio is a web development team in Ambikapur, Chhattisgarh, serving local businesses and partnering with agencies across India.",
   openGraph: {
-    title: "Web Development Company in Ambikapur, Chhattisgarh | BBS",
-    description: "Build Beyond Studio is a web development team in Ambikapur, Chhattisgarh, serving local businesses and partnering with agencies across India.",
     type: "website",
   },
 })

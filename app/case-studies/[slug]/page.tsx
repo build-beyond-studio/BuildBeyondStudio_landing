@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!study) return {}
   return buildMetadata(
     `/case-studies/${study.slug}`,
-    `${study.client} — ${study.resultStat}`,
+    study.metaTitle ?? `${study.client} — ${study.resultStat}`,
     `${study.client} case study: review the project challenge, delivery approach, work completed, and partner-reported outcome for ${study.relatedServiceName.toLowerCase()}.`
   )
 }

@@ -6,11 +6,9 @@ import { buildMetadata } from '@/lib/metadata'
 import FAQSection from '@/components/FAQSection'
 
 export const metadata: Metadata = buildMetadata('/pricing-model', {
-  title: "White Label Web Development Pricing for Agencies | BBS",
+  title: "White-Label Pricing for Agencies",
   description: "How BBS partner pricing works: a fixed quote per project, you set the client price and keep the margin. Includes an example margin calculation.",
   openGraph: {
-    title: "White Label Web Development Pricing for Agencies | BBS",
-    description: "How BBS partner pricing works: a fixed quote per project, you set the client price and keep the margin. Includes an example margin calculation.",
     type: "website",
   },
 })

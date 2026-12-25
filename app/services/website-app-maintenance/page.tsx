@@ -10,7 +10,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react'
 
 export const metadata: Metadata = buildMetadata(
   '/services/website-app-maintenance',
-  'White Label Website Maintenance for Agencies | BBS',
+  'White-Label Website Maintenance',
   'White label maintenance for agency client websites and apps, covering monitoring, updates, fixes, deployment support, and technical care.'
 )
 

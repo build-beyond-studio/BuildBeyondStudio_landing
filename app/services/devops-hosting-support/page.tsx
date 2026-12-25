@@ -6,11 +6,9 @@ import FAQSection from '@/components/FAQSection'
 import { buildBreadcrumbSchema, buildMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = buildMetadata('/services/devops-hosting-support', {
-  title: "White Label DevOps & Cloud Hosting Support for Agencies | BBS",
+  title: "White-Label DevOps & Hosting Support",
   description: "DevOps and cloud hosting for marketing agencies: production deployments, CI/CD, SSL, DNS, and monitoring for client projects under your brand.",
   openGraph: {
-    title: "White Label DevOps & Cloud Hosting Support for Agencies | BBS",
-    description: "DevOps and cloud hosting for marketing agencies: production deployments, CI/CD, SSL, DNS, and monitoring for client projects under your brand.",
     type: "website",
   },
 })

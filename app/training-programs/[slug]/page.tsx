@@ -34,8 +34,6 @@ export async function generateMetadata({
     `Explore the ${course.duration} course: ${course.tagline} See the curriculum, project work, schedule, and enrollment details.`,
     {
       openGraph: {
-        title: course.title,
-        description: course.tagline,
         type: 'website',
       },
     }

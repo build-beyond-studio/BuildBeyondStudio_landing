@@ -6,7 +6,7 @@ import TrackedLink from '@/components/TrackedLink'
 import { buildBreadcrumbSchema, buildMetadata } from '@/lib/metadata'
 
 export const metadata = buildMetadata('/services/linkedin-lead-generation-automation', {
-  title: 'White Label LinkedIn Outreach Setup for Agencies | BBS',
+  title: 'White-Label LinkedIn Outreach Setup',
   description: 'Technical LinkedIn outreach setup for agencies, including approved targeting, message sequences, lead capture, CRM routing, and reporting.',
 })
 

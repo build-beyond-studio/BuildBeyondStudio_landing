@@ -1,7 +1,11 @@
 import { Metadata } from 'next';
 
+export const SITE_TITLE_SUFFIX = ' | Build Beyond Studio';
+
 /**
- * Helper to build metadata with self-referencing canonical URL
+ * Helper to build metadata with self-referencing canonical URL.
+ * Plain string titles use the root layout template ("%s | Build Beyond Studio").
+ * Pass `{ absolute: '...' }` in `metadata.title` to bypass the template.
  * @param path The path of the route (e.g. '/' or '/services/white-label')
  * @param title Optional title
  * @param description Optional description
@@ -24,24 +28,23 @@ export function buildMetadata(
   const pathname = new URL(path, baseUrl).pathname.replace(/\/+$/, '') || '/';
   const canonicalUrl = pathname === '/' ? baseUrl : `${baseUrl}${pathname}`;
   const extra = typeof titleOrMetadata === 'object' ? titleOrMetadata : metadataExtra;
-  const title =
-    typeof titleOrMetadata === 'string'
-      ? titleOrMetadata
-      : typeof extra.title === 'string'
-        ? extra.title
-        : undefined;
+  const rawTitle = typeof titleOrMetadata === 'string' ? titleOrMetadata : extra.title;
+  const isAbsoluteTitle =
+    typeof rawTitle === 'object' &&
+    rawTitle !== null &&
+    'absolute' in rawTitle &&
+    typeof rawTitle.absolute === 'string';
+  const resolvedTitle = isAbsoluteTitle
+    ? rawTitle.absolute.trim()
+    : typeof rawTitle === 'string'
+      ? rawTitle.trim()
+      : undefined;
   const pageDescription = description ?? extra.description ?? undefined;
-  const titleSuffix = ' | BBS';
-  const maxTitleLength = 60;
-  const cleanTitle = title
-    ?.trim()
-    .replace(/\s*\|\s*(?:BBS(?: Academy)?|Build Beyond Studio)$/i, '');
-  const shortenedTitle = cleanTitle
-    ? cleanTitle.length + titleSuffix.length <= maxTitleLength
-        ? cleanTitle
-        : `${cleanTitle.slice(0, maxTitleLength - titleSuffix.length - 1).replace(/\s+\S*$/, '').trim()}…`
-    : 'Build Beyond Studio';
-  const fullTitle = `${shortenedTitle}${titleSuffix}`;
+  const fullTitle = isAbsoluteTitle
+    ? resolvedTitle
+    : resolvedTitle
+      ? `${resolvedTitle}${SITE_TITLE_SUFFIX}`
+      : 'Build Beyond Studio';
   const defaultImage = {
     url: 'https://buildbeyondstudio.com/og-home.png',
     width: 1200,
@@ -55,8 +58,8 @@ export function buildMetadata(
 
   const mergedOpenGraph = {
     ...extra.openGraph,
-    title: extra.openGraph?.title ?? fullTitle,
-    description: extra.openGraph?.description ?? pageDescription,
+    title: fullTitle,
+    description: pageDescription ?? extra.openGraph?.description,
     url: canonicalUrl,
     type: openGraphType,
     siteName: extra.openGraph?.siteName ?? 'Build Beyond Studio',
@@ -66,14 +69,21 @@ export function buildMetadata(
   const mergedTwitter = {
     ...extra.twitter,
     card: twitterCard,
-    title: extra.twitter?.title ?? fullTitle,
-    description: extra.twitter?.description ?? pageDescription,
+    title: fullTitle,
+    description: pageDescription ?? extra.twitter?.description,
     images: extra.twitter?.images ?? [defaultImage.url],
   };
 
+  const { keywords: _removedKeywords, ...restExtra } = extra;
+  void _removedKeywords;
+
   return {
-    ...extra,
-    ...(title ? { title: { absolute: fullTitle } } : {}),
+    ...restExtra,
+    ...(isAbsoluteTitle
+      ? { title: { absolute: resolvedTitle! } }
+      : resolvedTitle
+        ? { title: resolvedTitle }
+        : {}),
     ...(pageDescription ? { description: pageDescription } : {}),
     alternates: {
       ...extra.alternates,

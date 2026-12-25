@@ -10,7 +10,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react'
 
 export const metadata: Metadata = buildMetadata(
   '/services/dedicated-development-pod',
-  'Dedicated Development Team for Agencies | BBS',
+  'Dedicated Dev Team for Agencies',
   'A managed development pod for agencies with ongoing client work, shared priorities, regular demos, quality checks, and delivery under your brand.'
 )
 

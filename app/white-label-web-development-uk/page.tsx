@@ -9,7 +9,7 @@ import FAQSection, { FAQItem } from '@/components/FAQSection'
 
 export const metadata: Metadata = buildMetadata(
   '/white-label-web-development-uk',
-  'White Label Web Development for UK Marketing Agencies | BBS',
+  'White-Label Web Dev for UK Agencies',
   'White-label engineering for UK marketing agencies: React and Next.js builds, e-commerce, tracking, and dedicated development pods delivered under your brand.'
 )
 

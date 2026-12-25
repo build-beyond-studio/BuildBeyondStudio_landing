@@ -9,7 +9,7 @@ import FAQSection from '@/components/FAQSection';
 
 export const metadata: Metadata = buildMetadata(
   '/case-studies',
-  'Case Studies: Agency Web & App Projects | Build Beyond Studio',
+  'Agency Case Studies: Web & App Projects',
   'Detailed case studies on website, app, and DevOps projects delivered white label for marketing agency partners, with project context and delivery details.'
 )
 

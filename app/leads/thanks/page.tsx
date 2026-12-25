@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import LeadThanks from '@/components/leads/LeadThanks';
 
 export const metadata: Metadata = {
-  title: 'Thanks | Build Beyond Studio',
+  title: 'Thanks',
   description: 'Your lead has been submitted successfully.',
   robots: {
     index: false,

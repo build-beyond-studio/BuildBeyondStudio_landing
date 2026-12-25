@@ -8,28 +8,17 @@ import FAQSection from '@/components/FAQSection';
 
 export const metadata: Metadata = buildMetadata(
   '/services/consulting',
-  'Technical Project Scoping & Consulting | Build Beyond Studio',
+  'Technical Project Scoping & Consulting',
   'Get a firm technical estimate before you quote your client. Free scoping calls, fixed pricing, and no surprises after the brief.',
   {
-    keywords: [
-      'technical consulting India',
-      'tech architecture consulting',
-      'software consulting agency India',
-      'technology consulting Ambikapur',
-      'startup technical consulting India',
-      'web architecture review',
-    ],
     openGraph: {
-      title: 'Technical Consulting Services | Build Beyond Studio',
-      description:
-        'Strategic guidance on architecture, technology selection, and scalability for agencies and startups across India.',
       siteName: 'Build Beyond Studio',
       images: [
         {
           url: 'https://buildbeyondstudio.com/og-consulting.png',
           width: 1200,
           height: 630,
-          alt: 'Technical Consulting | Build Beyond Studio',
+          alt: 'Technical Project Scoping & Consulting — Build Beyond Studio',
         },
       ],
       type: 'website',

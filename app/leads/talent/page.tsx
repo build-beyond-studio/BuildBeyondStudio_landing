@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import LeadFunnel from '@/components/leads/LeadFunnel';
 
 export const metadata: Metadata = {
-  title: 'Talent enquiry | Build Beyond Studio',
+  title: 'Talent enquiry',
   description: 'Join the Build Beyond Studio talent list for future collaboration opportunities.',
   robots: {
     index: false,

@@ -9,7 +9,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react'
 
 export const metadata = buildMetadata(
   '/services/seo-aeo-geo',
-  'Technical SEO and GEO Support for Agencies | BBS',
+  'Technical SEO & GEO for Agencies',
   'Technical SEO and GEO support for agency client sites, including schema, speed, tracking, crawl fixes, and approved content implementation.'
 )
 

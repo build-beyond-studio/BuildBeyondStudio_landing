@@ -5,11 +5,9 @@ import Link from 'next/link'
 import { buildMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = buildMetadata('/trust', {
-  title: "Trust Centre: NDA, IP Ownership and Delivery | BBS",
+  title: "Trust Centre: NDA, IP & Delivery",
   description: "How BBS protects agency partners: NDA before project details, no direct client contact, IP handover, QA and escalation. Read the policies in full.",
   openGraph: {
-    title: "Trust Centre: NDA, IP Ownership and Delivery | BBS",
-    description: "How BBS protects agency partners: NDA before project details, no direct client contact, IP handover, QA and escalation. Read the policies in full.",
     type: "website",
   },
 })

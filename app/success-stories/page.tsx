@@ -10,11 +10,9 @@ import SuccessStoriesCarousel from './SuccessStoriesCarousel'
 import FAQSection from '@/components/FAQSection'
 
 export const metadata: Metadata = buildMetadata('/success-stories', {
-  title: "Agency Partner Case Studies | White Label Results | BBS",
+  title: "Agency Partner Case Studies",
   description: "Case studies from agencies that use BBS as their white-label engineering partner: what was built, how delivery worked, and what changed for the agency.",
   openGraph: {
-    title: "Agency Partner Case Studies | White Label Results | BBS",
-    description: "Case studies from agencies that use BBS as their white-label engineering partner: what was built, how delivery worked, and what changed for the agency.",
     type: "website",
   },
 })

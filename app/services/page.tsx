@@ -10,7 +10,7 @@ import { ArrowRight, Globe, ShoppingBag, BarChart3, Users2, Wrench, Smartphone, 
 
 export const metadata: Metadata = buildMetadata(
   '/services',
-  'White Label Services for Marketing Agencies | BBS',
+  'White-Label Services for Agencies',
   'White-label web development, ecommerce, tracking, maintenance and dedicated dev pods for marketing agencies. Fixed partner pricing and NDA-first delivery.'
 )
 

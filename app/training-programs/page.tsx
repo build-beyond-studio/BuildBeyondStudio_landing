@@ -10,7 +10,7 @@ import FAQSection from '@/components/FAQSection';
 import { buildBreadcrumbSchema, buildMetadata } from '@/lib/metadata';
 
 export const metadata = buildMetadata('/training-programs', {
-  title: "Web Development Internship & Training Programs | BBS Academy",
+  title: "Web Dev Internship & Training Programs",
   description: "Learn HTML, CSS, JavaScript, and the MERN stack with real deployed projects. Top performers get fast-tracked into paid internships.",
 });
 

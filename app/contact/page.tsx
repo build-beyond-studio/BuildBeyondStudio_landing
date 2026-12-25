@@ -5,11 +5,9 @@ import ContactForm from './ContactForm'
 import { buildMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = buildMetadata('/contact', {
-  title: "Contact BBS | Start a White Label Partnership",
+  title: "Contact Us: Start a Partnership",
   description: "Send a project brief or book a partnership call with Build Beyond Studio. NDA before details, fixed quote for your approved scope.",
   openGraph: {
-    title: "Contact BBS | Start a White Label Partnership",
-    description: "Send a project brief or book a partnership call with Build Beyond Studio. NDA before details, fixed quote for your approved scope.",
     type: "website",
   },
 })

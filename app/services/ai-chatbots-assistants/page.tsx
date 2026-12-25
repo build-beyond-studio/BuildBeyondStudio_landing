@@ -10,7 +10,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react'
 
 export const metadata: Metadata = buildMetadata(
   '/services/ai-chatbots-assistants',
-  'White Label AI Chatbot Development for Agencies | BBS',
+  'White-Label AI Chatbot Development',
   'White label AI chatbot development for agency client sites and WhatsApp, with approved support, qualification, routing, and lead capture flows.'
 )
 

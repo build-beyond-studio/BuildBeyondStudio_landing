@@ -18,19 +18,13 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://buildbeyondstudio.com"),
 
-  title: "Build Beyond Studio | Website, App & Software Development",
+  title: {
+    default: "Build Beyond Studio",
+    template: "%s | Build Beyond Studio",
+  },
 
   description:
-    "Custom websites, mobile apps, AI chatbots, and software products built for businesses that need fast, reliable execution without the overhead.",
-
-  keywords: [
-    "website development company",
-    "mobile app development India",
-    "custom software development",
-    "AI chatbot development",
-    "business automation services",
-    "web app development",
-  ],
+    "White-label development partner for agencies in India and the UK. Custom builds, headless stores and tracking under your brand. NDA first, full IP handover.",
 
   authors: [{ name: "Build Beyond Studio" }],
   creator: "Build Beyond Studio",
@@ -52,16 +46,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "https://buildbeyondstudio.com",
-    title: "Build Beyond Studio | Website, App & AI Software Solutions",
+    title: "Build Beyond Studio — White-Label Dev Partner for Agencies",
     description:
-      "Custom website development, mobile apps, AI chatbots, and business systems built to help teams launch faster and work smarter.",
+      "White-label development partner for agencies in India and the UK. Custom builds, headless stores and tracking under your brand. NDA first, full IP handover.",
     siteName: "Build Beyond Studio",
     images: [
       {
         url: "https://buildbeyondstudio.com/logo.png",
         width: 1200,
         height: 630,
-        alt: "Build Beyond Studio – Web, App & Software Partner",
+        alt: "Build Beyond Studio — White-Label Dev Partner for Agencies",
         type: "image/png",
       },
     ],
@@ -72,9 +66,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@buildbeyondstudio",
     creator: "@buildbeyondstudio",
-    title: "Build Beyond Studio | Website, App & AI Software Solutions",
+    title: "Build Beyond Studio — White-Label Dev Partner for Agencies",
     description:
-      "Custom websites, mobile apps, AI chatbots, and software built for business growth, automation, and smoother operations.",
+      "White-label development partner for agencies in India and the UK. Custom builds, headless stores and tracking under your brand. NDA first, full IP handover.",
     images: {
       url: "https://buildbeyondstudio.com/logo.png",
       alt: "Build Beyond Studio Logo",
