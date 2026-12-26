@@ -219,7 +219,14 @@ export default function LeadsInboxPage() {
                         <div className="flex items-center justify-between py-1.5 border-b border-[#E8D5B0]/40">
                           <span className="text-[#6B4F2A] font-medium">Source</span>
                           <span className="text-[#1F1E1A] font-medium truncate max-w-[180px]">
-                            {lead.firstTouch?.utm_source || lead.firstTouch?.src || 'direct'}
+                            {lead.channel || lead.firstTouch?.utm_source || lead.firstTouch?.src || 'direct'}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center justify-between py-1.5 border-b border-[#E8D5B0]/40">
+                          <span className="text-[#6B4F2A] font-medium">Landing page</span>
+                          <span className="text-[#1F1E1A] font-medium truncate max-w-[180px]">
+                            {lead.landing_page || lead.firstTouch?.landingUrl || '-'}
                           </span>
                         </div>
 
@@ -257,6 +264,7 @@ export default function LeadsInboxPage() {
                     <th className="pb-3">Temp</th>
                     <th className="pb-3">Status</th>
                     <th className="pb-3">Source</th>
+                    <th className="pb-3">Landing page</th>
                     <th className="pb-3">Owner</th>
                     <th className="pb-3">Actions</th>
                   </tr>
@@ -271,7 +279,8 @@ export default function LeadsInboxPage() {
                       <td className="py-3">{lead.score || 0}</td>
                       <td className="py-3">{lead.temperature || 'cold'}</td>
                       <td className="py-3">{lead.status}</td>
-                      <td className="py-3">{lead.firstTouch?.utm_source || lead.firstTouch?.src || 'direct'}</td>
+                      <td className="py-3">{lead.channel || lead.firstTouch?.utm_source || lead.firstTouch?.src || 'direct'}</td>
+                      <td className="py-3">{lead.landing_page || lead.firstTouch?.landingUrl || '-'}</td>
                       <td className="py-3">{lead.owner || 'Unassigned'}</td>
                       <td className="py-3">
                         <Link href={`/panel/leads/${encodeURIComponent(lead.leadRef)}`} className="text-sky-400 hover:text-sky-300 font-medium">

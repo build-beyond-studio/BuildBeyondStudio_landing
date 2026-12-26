@@ -13,6 +13,8 @@ import {
   getTemperatureFromScore,
   normalizePhoneNumber,
   sanitizeText,
+  sanitizeTrackingText,
+  deriveLeadChannel,
 } from '@/lib/lead-utils';
 
 const commonAnswersSchema = {
@@ -75,6 +77,13 @@ const leadSchema = z.object({
   consent: z.boolean().optional().default(false),
   website_hp: z.string().max(500).optional().default(''),
   sessionId: z.string().min(1).max(128).optional(),
+  utm_source: z.string().max(200).optional(),
+  utm_medium: z.string().max(200).optional(),
+  utm_campaign: z.string().max(200).optional(),
+  referrer: z.string().max(200).optional(),
+  landing_page: z.string().max(200).optional(),
+  intent: z.enum(['contact', 'rate-card']).optional(),
+  market: z.enum(['uk', 'india']).optional(),
   eventId: z.string().min(8).max(120).regex(/^[A-Za-z0-9._:-]+$/).optional(),
   attribution: z.object({
     ...attributionFields,
@@ -465,6 +474,18 @@ export async function POST(request) {
       touches: [touch],
       multiTouch: false,
       callId: data.attribution?.cid || null,
+      utm_source: sanitizeTrackingText(data.utm_source),
+      utm_medium: sanitizeTrackingText(data.utm_medium),
+      utm_campaign: sanitizeTrackingText(data.utm_campaign),
+      referrer: sanitizeTrackingText(data.referrer),
+      landing_page: sanitizeTrackingText(data.landing_page),
+      intent: data.intent,
+      market: data.market,
+      channel: deriveLeadChannel({
+        referrer: sanitizeTrackingText(data.referrer),
+        utm_medium: sanitizeTrackingText(data.utm_medium),
+        utm_source: sanitizeTrackingText(data.utm_source),
+      }),
       owner: null,
       nextFollowUpAt: null,
       tags: [],

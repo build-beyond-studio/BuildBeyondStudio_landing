@@ -3,6 +3,13 @@
 import { MessageCircle, Mail, ArrowRight } from "lucide-react";
 import { useState, useRef } from "react";
 import Link from "next/link";
+import {
+  getLeadIntent,
+  getMarket,
+  getPagePath,
+  submitContactLead,
+  trackEvent,
+} from "@/lib/analytics";
 
 const WHATSAPP_NUMBER = "+917697339962";
 const WHATSAPP_MESSAGE =
@@ -71,13 +78,23 @@ export default function Contact() {
       });
 
       if (response.ok) {
-        if (typeof window !== "undefined" && (window as any).gtag) {
-          (window as any).gtag("event", "form_submit", {
-            page_location: window.location.pathname,
-            form_name: "homepage_final_cta",
-            service_needed: formData.service,
-          });
-        }
+        const intent = getLeadIntent();
+        const market = getMarket();
+        trackEvent("generate_lead", {
+          form_id: "homepage_final_cta",
+          intent,
+          page_path: getPagePath(),
+          market,
+        });
+        void submitContactLead({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          brief: formData.brief.trim() || "No detailed brief provided.",
+          intent,
+          market,
+        }).catch((error) => {
+          console.error("Unable to persist homepage lead attribution.", error);
+        });
         setStatus("success");
         setFormData({
           name: "",
@@ -94,24 +111,6 @@ export default function Contact() {
     } catch {
       setStatus("error");
       setErrorMessage("Network error. Please try again or reach out on WhatsApp.");
-    }
-  };
-
-  const handleWhatsAppClick = () => {
-    if (typeof window !== "undefined" && (window as any).gtag) {
-      (window as any).gtag("event", "whatsapp_click", {
-        page_location: window.location.pathname,
-        cta_label: "Final CTA WhatsApp",
-      });
-    }
-  };
-
-  const handleEmailClick = () => {
-    if (typeof window !== "undefined" && (window as any).gtag) {
-      (window as any).gtag("event", "email_click", {
-        page_location: window.location.pathname,
-        cta_label: "Final CTA Email",
-      });
     }
   };
 
@@ -294,7 +293,6 @@ export default function Contact() {
                 href={`https://wa.me/${WHATSAPP_NUMBER.replace("+", "")}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={handleWhatsAppClick}
                 className="w-full inline-flex items-center justify-center gap-2 cursor-pointer bg-green-600 hover:bg-green-700 text-white px-6 py-3.5 rounded-xl font-bold text-sm transition-all shadow-[0_4px_16px_rgba(34,197,94,0.25)]"
               >
                 <span>Chat on WhatsApp</span>
@@ -308,7 +306,6 @@ export default function Contact() {
                   <p className="text-xs text-gray-500 font-medium">Direct Email</p>
                   <a
                     href={`mailto:${EMAIL}`}
-                    onClick={handleEmailClick}
                     className="font-bold text-black hover:text-[#C8860A] transition-colors"
                   >
                     {EMAIL}

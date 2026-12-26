@@ -1,9 +1,16 @@
 "use client";
 
 import { MessageCircle, Mail, ArrowRight, ShieldCheck } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import {
+  getLeadIntent,
+  getMarket,
+  getPagePath,
+  submitContactLead,
+  trackEvent,
+} from "@/lib/analytics";
 
 const WHATSAPP_NUMBER = "+917697339962";
 const WHATSAPP_MESSAGE =
@@ -31,6 +38,10 @@ const BUDGET_OPTIONS = [
 
 export default function ContactForm() {
   const searchParams = useSearchParams();
+  const rateCardSubject =
+    searchParams.get("intent") === "rate-card"
+      ? searchParams.get("subject")
+      : null;
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -38,23 +49,14 @@ export default function ContactForm() {
     website: "",
     service: SERVICE_OPTIONS[0],
     budget: BUDGET_OPTIONS[1],
-    brief: "",
+    brief: rateCardSubject
+      ? `Request partner rate card: ${rateCardSubject}`
+      : "Request partner rate card",
     ndaRequired: true,
     honeypot: "",
   });
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
-
-  useEffect(() => {
-    if (searchParams.get("intent") !== "rate-card") return;
-    const subject = searchParams.get("subject");
-    setFormData((current) => ({
-      ...current,
-      brief: subject
-        ? `Request partner rate card: ${subject}`
-        : "Request partner rate card",
-    }));
-  }, [searchParams]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
@@ -95,13 +97,23 @@ export default function ContactForm() {
       });
 
       if (response.ok) {
-        if (typeof window !== "undefined" && (window as any).gtag) {
-          (window as any).gtag("event", "form_submit", {
-            page_location: window.location.pathname,
-            form_name: "contact_page_brief",
-            service_needed: formData.service,
-          });
-        }
+        const intent = getLeadIntent();
+        const market = getMarket();
+        trackEvent("generate_lead", {
+          form_id: "contact_page_brief",
+          intent,
+          page_path: getPagePath(),
+          market,
+        });
+        void submitContactLead({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          brief: formData.brief.trim(),
+          intent,
+          market,
+        }).catch((error) => {
+          console.error("Unable to persist contact lead attribution.", error);
+        });
         setStatus("success");
       } else {
         const errorData = await response.json();

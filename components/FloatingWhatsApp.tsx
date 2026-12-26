@@ -4,10 +4,6 @@ import React from "react";
 import { FaWhatsapp } from "react-icons/fa";
 
 const FloatingWhatsApp: React.FC = () => {
-  const handleClick = () => {
-    window.gtag?.('event', 'whatsapp_click', { button_location: 'floating_whatsapp' });
-  };
-
   return (
     <div className="fixed bottom-6 right-6 z-[999] hidden md:flex items-center">
       {/* Message Card */}
@@ -15,7 +11,6 @@ const FloatingWhatsApp: React.FC = () => {
         href="https://wa.me/917697339962?text=Hi%21%20I%20would%20like%20to%20discuss%20partnership%20opportunities%20with%20your%20agency."
         target="_blank"
         rel="noopener noreferrer"
-        onClick={handleClick}
         className="relative mr-3 bg-green-500 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow-xl flex items-center gap-2 animate-[bounce_2s_infinite] hover:scale-105 transition-transform"
       >
         {/* Notification Ripple */}
@@ -33,7 +28,6 @@ const FloatingWhatsApp: React.FC = () => {
         href="https://wa.me/917697339962?text=Hi%21%20I%20would%20like%20to%20discuss%20partnership%20opportunities%20with%20your%20agency."
         target="_blank"
         rel="noopener noreferrer"
-        onClick={handleClick}
         className="relative flex items-center justify-center w-14 h-14 bg-green-500 text-white rounded-full shadow-2xl transition-all duration-300 hover:bg-green-600 hover:scale-110"
         aria-label="Chat with us on WhatsApp"
       >
