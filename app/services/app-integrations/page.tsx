@@ -20,9 +20,7 @@ const serviceSchema = {
   name: 'White Label App Integrations',
   serviceType: 'App Integrations',
   provider: {
-    '@type': 'Organization',
-    name: 'Build Beyond Studio',
-    url: 'https://buildbeyondstudio.com',
+    '@id': 'https://buildbeyondstudio.com/#organization',
   },
   areaServed: 'IN',
   description: 'White label API and app integration services for agency clients. We connect CRMs, payments, databases, and third-party tools under your brand.',

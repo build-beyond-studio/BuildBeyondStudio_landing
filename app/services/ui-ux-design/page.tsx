@@ -20,9 +20,7 @@ const serviceSchema = {
   name: 'White Label UI / UX Design',
   serviceType: 'UI / UX Design',
   provider: {
-    '@type': 'Organization',
-    name: 'Build Beyond Studio',
-    url: 'https://buildbeyondstudio.com',
+    '@id': 'https://buildbeyondstudio.com/#organization',
   },
   areaServed: 'IN',
   description: 'White label UI UX design for agencies and studios. User flows, wireframes, design systems, prototypes, and developer ready screens.',

@@ -16,9 +16,7 @@ const serviceSchema = {
   name: 'LinkedIn Lead Generation & Automation Services',
   serviceType: 'LinkedIn Lead Generation & Automation',
   provider: {
-    '@type': 'Organization',
-    name: 'Build Beyond Studio',
-    url: 'https://buildbeyondstudio.com',
+    '@id': 'https://buildbeyondstudio.com/#organization',
   },
   areaServed: 'IN',
   description: 'Build Beyond Studio designs and automates LinkedIn-based lead generation systems that help businesses identify prospects, send connection requests, and maintain follow-ups consistently over time.',

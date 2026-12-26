@@ -20,9 +20,7 @@ const serviceSchema = {
   name: 'White Label Ecommerce Development',
   serviceType: 'Online Store Development',
   provider: {
-    '@type': 'Organization',
-    name: 'Build Beyond Studio',
-    url: 'https://buildbeyondstudio.com',
+    '@id': 'https://buildbeyondstudio.com/#organization',
   },
   areaServed: 'IN',
   description: 'White label ecommerce development for agencies, including Shopify, headless stores, integrations, tracking, testing, launch, and handover.',

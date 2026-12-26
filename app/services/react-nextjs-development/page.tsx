@@ -61,9 +61,7 @@ const serviceSchema = {
   "name": "React & Next.js Development for Agencies",
   "serviceType": "White Label Web Development",
   "provider": {
-    "@type": "Organization",
-    "name": "Build Beyond Studio",
-    "url": "https://buildbeyondstudio.com"
+    "@id": "https://buildbeyondstudio.com/#organization"
   },
   "areaServed": "IN",
   "description": "White-label React and Next.js engineering for marketing agencies in India. High performance App Router builds delivered under your brand."

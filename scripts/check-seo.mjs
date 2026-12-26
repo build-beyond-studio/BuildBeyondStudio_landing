@@ -43,6 +43,32 @@ function getMetaTags(html) {
   return (html.match(/<meta\b[^>]*>/gi) ?? []).map(parseAttributes);
 }
 
+function countOrganizationBlocks(html) {
+  let count = 0;
+  const scripts = html.match(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi) ?? [];
+
+  for (const script of scripts) {
+    const source = script.replace(/^<script\b[^>]*>/i, '').replace(/<\/script>$/i, '');
+    let data;
+    try {
+      data = JSON.parse(source);
+    } catch {
+      continue;
+    }
+
+    const nodes = [data];
+    if (data && Array.isArray(data['@graph'])) nodes.push(...data['@graph']);
+
+    for (const node of nodes) {
+      if (!node || typeof node !== 'object') continue;
+      const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
+      if (types.includes('Organization') || types.includes('LocalBusiness')) count += 1;
+    }
+  }
+
+  return count;
+}
+
 function findMetaContent(metaTags, attr, value) {
   const target = value.toLowerCase();
   const tag = metaTags.find((attrs) => attrs[attr]?.toLowerCase() === target);
@@ -103,6 +129,7 @@ async function main() {
 
     const html = res.text;
     const metaTags = getMetaTags(html);
+    const organizationCount = countOrganizationBlocks(html);
     const title = getTitle(html);
     const description = findMetaContent(metaTags, 'name', 'description');
     const hasKeywords = metaTags.some((attrs) => attrs.name?.toLowerCase() === 'keywords');
@@ -156,6 +183,10 @@ async function main() {
       errors.push(
         `${routePath}: og:description does not match meta description (${ogDescription.length} vs ${description.length} chars)`
       );
+    }
+
+    if (organizationCount !== 1) {
+      errors.push(`${routePath}: expected exactly 1 Organization/LocalBusiness JSON-LD block, found ${organizationCount}`);
     }
   }
 

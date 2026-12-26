@@ -19,9 +19,7 @@ const serviceSchema = {
   name: 'Technical SEO, AEO & GEO Support',
   serviceType: 'SEO, AEO & GEO',
   provider: {
-    '@type': 'Organization',
-    name: 'Build Beyond Studio',
-    url: 'https://buildbeyondstudio.com',
+    '@id': 'https://buildbeyondstudio.com/#organization',
   },
   areaServed: 'IN',
   description: 'Technical SEO and GEO support for agency client sites, including schema, speed, tracking, crawl fixes, and approved content implementation.',

@@ -28,9 +28,7 @@ export default function WebApplicationsService() {
     'name': 'Web Application Development',
     'description': 'Production-ready MERN stack web applications built to scale for startups and agencies',
     'provider': {
-      '@type': 'Organization',
-      'name': 'Build Beyond Studio',
-      'url': 'https://buildbeyondstudio.com'
+      '@id': 'https://buildbeyondstudio.com/#organization'
     },
     'areaServed': 'Worldwide',
     'serviceType': 'Web Application Development'

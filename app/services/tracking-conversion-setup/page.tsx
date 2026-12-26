@@ -20,9 +20,7 @@ const serviceSchema = {
   name: 'White Label Conversion Tracking Setup',
   serviceType: 'Tracking & Conversion Setup',
   provider: {
-    '@type': 'Organization',
-    name: 'Build Beyond Studio',
-    url: 'https://buildbeyondstudio.com',
+    '@id': 'https://buildbeyondstudio.com/#organization',
   },
   areaServed: 'IN',
   description: 'White label GA4, tag management, Meta Conversions API, server side tracking, ecommerce events, testing, and handover for agency clients.',

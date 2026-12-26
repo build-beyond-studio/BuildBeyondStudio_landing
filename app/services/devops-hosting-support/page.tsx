@@ -61,9 +61,7 @@ const serviceSchema = {
   "name": "DevOps & Cloud Hosting Support for Agencies",
   "serviceType": "White Label Infrastructure Support",
   "provider": {
-    "@type": "Organization",
-    "name": "Build Beyond Studio",
-    "url": "https://buildbeyondstudio.com"
+    "@id": "https://buildbeyondstudio.com/#organization"
   },
   "areaServed": "IN",
   "description": "DevOps, deployment pipelines, DNS setup, and cloud hosting management delivered white-label for marketing agencies."

@@ -20,9 +20,7 @@ const serviceSchema = {
   name: 'White Label Website & App Maintenance',
   serviceType: 'Website & App Maintenance',
   provider: {
-    '@type': 'Organization',
-    name: 'Build Beyond Studio',
-    url: 'https://buildbeyondstudio.com',
+    '@id': 'https://buildbeyondstudio.com/#organization',
   },
   areaServed: 'IN',
   description: 'White label maintenance for agency client websites and apps, covering monitoring, updates, fixes, deployment support, and technical care.',

@@ -20,9 +20,7 @@ const serviceSchema = {
   name: 'Dedicated Development Team for Agencies',
   serviceType: 'Dedicated Development Pod',
   provider: {
-    '@type': 'Organization',
-    name: 'Build Beyond Studio',
-    url: 'https://buildbeyondstudio.com',
+    '@id': 'https://buildbeyondstudio.com/#organization',
   },
   areaServed: 'IN',
   description: 'A managed development pod for agencies with ongoing client work, shared priorities, regular demos, quality checks, and delivery under your brand.',
