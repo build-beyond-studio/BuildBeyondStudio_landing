@@ -58,9 +58,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
     "name": activeCourse.title,
     "description": activeCourse.tagline,
     "provider": {
-      "@type": "Organization",
-      "name": "Build Beyond Studio",
-      "url": "https://buildbeyondstudio.com"
+      "@id": "https://buildbeyondstudio.com/#organization"
     },
     "hasCourseInstance": {
       "@type": "CourseInstance",

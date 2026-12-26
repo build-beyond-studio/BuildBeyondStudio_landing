@@ -37,9 +37,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
     "name": study.relatedServiceName,
     "serviceType": study.relatedServiceName,
     "provider": {
-      "@type": "Organization",
-      "name": "Build Beyond Studio",
-      "url": "https://buildbeyondstudio.com"
+      "@id": "https://buildbeyondstudio.com/#organization"
     },
     "areaServed": "IN",
     "description": `How Build Beyond Studio delivered ${study.relatedServiceName.toLowerCase()} for ${study.client}, achieving ${study.resultStat.toLowerCase()}.`

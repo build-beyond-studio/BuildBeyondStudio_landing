@@ -33,9 +33,7 @@ const serviceSchema = {
   name: 'Technical Consulting',
   serviceType: 'Technology Consulting',
   provider: {
-    '@type': 'Organization',
-    name: 'Build Beyond Studio',
-    url: 'https://buildbeyondstudio.com',
+    '@id': 'https://buildbeyondstudio.com/#organization',
   },
   areaServed: 'India',
   description:

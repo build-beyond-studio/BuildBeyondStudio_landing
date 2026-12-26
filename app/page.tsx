@@ -47,38 +47,6 @@ export const metadata: Metadata = buildMetadata('/', {
   },
 });
 
-// Structured Data: Organization, WebSite, and FAQPage
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": "https://buildbeyondstudio.com/#organization",
-  "name": "Build Beyond Studio",
-  "alternateName": "BBS",
-  "url": "https://buildbeyondstudio.com/",
-  "logo": {
-    "@type": "ImageObject",
-    "url": "https://buildbeyondstudio.com/logo.png",
-    "width": 512,
-    "height": 512,
-  },
-  "description":
-    "BBS is the white-label engineering partner for marketing agencies, providing custom websites, web apps, e-commerce stores, DevOps and conversion tracking under the agency's brand.",
-  "email": "admin@buildbeyondstudio.com",
-  "telephone": "+917697339962",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Ambikapur",
-    "addressLocality": "Surguja",
-    "addressRegion": "Chhattisgarh",
-    "postalCode": "497001",
-    "addressCountry": "IN",
-  },
-  "sameAs": [
-    "https://www.linkedin.com/company/buildbeyondstudio",
-    "https://www.linkedin.com/in/ankush-kumar-gupta-191b923b1/",
-  ],
-};
-
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -106,11 +74,7 @@ const faqSchema = {
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#F5F2EC] text-black">
-      {/* Structured Data: Organization, WebSite, FAQPage */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-      />
+      {/* Structured Data: WebSite and FAQPage */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}

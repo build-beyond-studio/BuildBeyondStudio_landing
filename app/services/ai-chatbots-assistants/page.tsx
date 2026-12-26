@@ -20,9 +20,7 @@ const serviceSchema = {
   name: 'White Label AI Chatbot Development',
   serviceType: 'AI Chatbots & Assistants',
   provider: {
-    '@type': 'Organization',
-    name: 'Build Beyond Studio',
-    url: 'https://buildbeyondstudio.com',
+    '@id': 'https://buildbeyondstudio.com/#organization',
   },
   areaServed: 'IN',
   description: 'White label AI chatbot development for agency client sites and WhatsApp, with approved support, qualification, routing, and lead capture flows.',

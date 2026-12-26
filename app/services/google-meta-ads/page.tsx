@@ -16,9 +16,7 @@ const serviceSchema = {
   "name": "Google & Meta Ads Management Services",
   "serviceType": "Performance Marketing — Google Ads and Meta Ads",
   "provider": {
-    "@type": "Organization",
-    "name": "Build Beyond Studio",
-    "url": "https://buildbeyondstudio.com"
+    "@id": "https://buildbeyondstudio.com/#organization"
   },
   "areaServed": "IN",
   "description": "Build Beyond Studio manages Google Ads (Search, Shopping, Performance Max) and Meta Ads (Facebook & Instagram) campaigns end-to-end — from account setup and conversion tracking to ad creative, bidding strategy, and weekly optimization — focused on cost-per-acquisition, not just impressions."

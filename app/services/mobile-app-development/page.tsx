@@ -20,9 +20,7 @@ const serviceSchema = {
   "name": "White Label Mobile App Development",
   "serviceType": "Mobile App Development",
   "provider": {
-    "@type": "Organization",
-    "name": "Build Beyond Studio",
-    "url": "https://buildbeyondstudio.com"
+    "@id": "https://buildbeyondstudio.com/#organization"
   },
   "areaServed": "IN",
   "description": "White label mobile app development for agencies. React Native and native iOS/Android, from MVP to store launch, delivered under your brand."

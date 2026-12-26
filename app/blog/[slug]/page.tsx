@@ -116,19 +116,16 @@ export default async function BlogPostPage({
     image: new URL(blog.featuredImage, 'https://buildbeyondstudio.com').href,
     datePublished: blog.date,
     dateModified: blog.updatedDate ?? blog.updatedAt ?? blog.date,
-    author: {
-      '@type': blog.author ? 'Person' : 'Organization',
-      name: blog.author ?? 'Build Beyond Studio',
-      ...(blog.authorBio ? { description: blog.authorBio } : {}),
-      url: 'https://buildbeyondstudio.com',
-    },
+    author: blog.author
+      ? {
+          '@type': 'Person',
+          name: blog.author,
+          ...(blog.authorBio ? { description: blog.authorBio } : {}),
+          url: 'https://buildbeyondstudio.com',
+        }
+      : { '@id': 'https://buildbeyondstudio.com/#organization' },
     publisher: {
-      '@type': 'Organization',
-      name: 'Build Beyond Studio',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://buildbeyondstudio.com/logo.png',
-      },
+      '@id': 'https://buildbeyondstudio.com/#organization',
     },
     mainEntityOfPage: `https://buildbeyondstudio.com/blog/${blog.slug}`,
   };

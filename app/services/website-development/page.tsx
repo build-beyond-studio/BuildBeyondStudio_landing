@@ -20,9 +20,7 @@ const serviceSchema = {
   "name": "White Label Website Development",
   "serviceType": "Website Development",
   "provider": {
-    "@type": "Organization",
-    "name": "Build Beyond Studio",
-    "url": "https://buildbeyondstudio.com"
+    "@id": "https://buildbeyondstudio.com/#organization"
   },
   "areaServed": "IN",
   "description": "White label website development for agencies. BBS delivers marketing sites, landing pages, portals, and web apps under your brand."

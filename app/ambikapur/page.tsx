@@ -12,51 +12,6 @@ export const metadata: Metadata = buildMetadata('/ambikapur', {
   },
 })
 
-/* ---------- JSON-LD: LocalBusiness ---------- */
-const localBusinessSchema = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": "https://buildbeyondstudio.com/ambikapur#localbusiness",
-  "name": "Build Beyond Studio",
-  "alternateName": "BBS",
-  "url": "https://buildbeyondstudio.com/ambikapur",
-  "telephone": "+917697339962",
-  "email": "admin@buildbeyondstudio.com",
-  "image": "https://buildbeyondstudio.com/logo.png",
-  "priceRange": "₹₹",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Ambikapur",
-    "addressLocality": "Surguja",
-    "addressRegion": "Chhattisgarh",
-    "postalCode": "497001",
-    "addressCountry": "IN"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": "23.1175",
-    "longitude": "83.1961"
-  },
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-    "opens": "09:00",
-    "closes": "18:00"
-  },
-  "areaServed": [
-    { "@type": "City", "name": "Ambikapur" },
-    { "@type": "AdministrativeArea", "name": "Surguja" },
-    { "@type": "AdministrativeArea", "name": "Raipur" },
-    { "@type": "AdministrativeArea", "name": "Bilaspur" },
-    { "@type": "State", "name": "Chhattisgarh" }
-  ],
-  "description": "Build Beyond Studio is a web development company headquartered in Ambikapur, Surguja, Chhattisgarh. We deliver custom websites, e-commerce stores, web applications, and white-label engineering for marketing agencies across India.",
-  "sameAs": [
-    "https://www.linkedin.com/company/buildbeyondstudio",
-    "https://github.com/buildbeyondstudio"
-  ]
-}
-
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -135,10 +90,6 @@ const regions = [
 export default function AmbikapurPage() {
   return (
     <main className="min-h-screen bg-[#F5F2EC] text-black">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

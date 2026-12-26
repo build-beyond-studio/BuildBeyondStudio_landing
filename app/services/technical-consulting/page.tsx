@@ -18,8 +18,7 @@ const serviceSchema = {
   "name": "Fractional CTO & Tech Roadmap",
   "serviceType": "Fractional CTO & Tech Roadmap",
   "provider": {
-    "@type": "Organization",
-    "name": "Build Beyond Studio"
+    "@id": "https://buildbeyondstudio.com/#organization"
   },
   "areaServed": "IN",
   "description": "Bring executive-level tech strategy to your clients without hiring a full-time CTO. We provide the roadmap, you bill for the strategy."

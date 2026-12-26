@@ -20,9 +20,7 @@ const serviceSchema = {
   name: 'White Label Custom Software Development',
   serviceType: 'Custom Software Development',
   provider: {
-    '@type': 'Organization',
-    name: 'Build Beyond Studio',
-    url: 'https://buildbeyondstudio.com',
+    '@id': 'https://buildbeyondstudio.com/#organization',
   },
   areaServed: 'IN',
   description: 'White label custom software for agency clients. We build dashboards, portals, and workflow tools with full IP handover and NDA-first delivery.',
