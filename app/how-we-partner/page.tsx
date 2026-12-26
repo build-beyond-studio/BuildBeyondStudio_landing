@@ -339,7 +339,7 @@ export default function HowWePartnerPage() {
                 { title: 'Technical Documentation', desc: 'Architecture overview, environment variables setup guide, and third-party API configurations.' },
                 { title: 'Production Credentials', desc: 'All database, CMS admin, domain DNS, and cloud hosting accounts safely handed over.' },
                 { title: 'Hosting & Deployment Scripts', desc: 'Vercel, AWS, or VPS deployment setup instructions with zero vendor lock-in.' },
-                { title: 'Intellectual Property Transfer', desc: 'Explicit IP assignment confirming all custom work belongs exclusively to your agency / client.' },
+                { title: 'Intellectual Property Transfer', desc: 'IP transfers to the agency, which passes it to the client.' },
                 { title: 'Post-Launch Maintenance Support', desc: 'Post-launch support is available under a separate maintenance agreement covering updates and ongoing care.' }
               ].map((item, i) => (
                 <div key={i} className="p-4 rounded-2xl bg-[#FAF9F5] border border-black/5 flex flex-col justify-between">

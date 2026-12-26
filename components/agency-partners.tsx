@@ -61,7 +61,7 @@ const COMMITMENTS = [
   },
   {
     title: 'Full IP Yours',
-    desc: 'All code & assets belong to you.',
+    desc: 'IP transfers to your agency, which passes it to the client.',
     check: '100% ownership.',
     Icon: () => (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">

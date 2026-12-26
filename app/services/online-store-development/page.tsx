@@ -132,6 +132,10 @@ export default function OnlineStoreDevelopmentPage() {
           </p>
         </div>
 
+        <p className="mb-8 text-sm text-gray-600">
+          For agency-partner delivery, see <Link href="/white-label-web-development" className="font-bold text-[#A06A00] underline">white-label web development</Link>.
+        </p>
+
         <div className='mb-12'>
           <Link
             href='/contact'

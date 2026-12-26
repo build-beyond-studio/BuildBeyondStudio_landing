@@ -1,239 +1,545 @@
-"use client";
+'use client'
 
-import React, { useRef, useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import React, { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { Inter, Playfair_Display } from 'next/font/google'
+import { Pause, Play } from 'lucide-react'
+import {
+  PARTNER_TESTIMONIALS,
+  VIDEO_TESTIMONIAL,
+} from '@/data/agency-proof'
 
-interface PartnerProof {
-  agency: string;
-  founder?: string;
-  city?: string;
-  whatBbsBuilt: string;
-  outcome: string;
-  quote: string;
-  caseStudyHref: string;
-  initials: string;
-  photoPath?: string;
-}
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+})
 
-const PARTNERS: PartnerProof[] = [
-  {
-    agency: "TechTasteFood & FranFirst",
-    founder: "Sarthak",
-    city: "New Delhi",
-    whatBbsBuilt: "Custom client dashboards, scalable web assets, and integrated CRM portals under strict NDA.",
-    outcome: "+₹75,000/month net profit in retainer margin as reported by Sarthak.",
-    quote: "BBS became our reliable technical partner from day one. Their team consistently delivers high-quality work on time, allowing us to focus on client acquisition and scaling our business with confidence.",
-    caseStudyHref: "/case-studies/techtastefood",
-    initials: "ST",
-    photoPath: "https://res.cloudinary.com/ds6jbzjy0/image/upload/f_auto,q_auto/v1784111689/WhatsApp_Image_2026-07-15_at_3.52.04_PM_z1hve2.jpg",
-  },
-  {
-    agency: "BVFX Digify",
-    founder: "Aayushman",
-    city: "Bhilai, Durg",
-    whatBbsBuilt: "Sprint-aligned white-label web development integrating directly with the agency's client commitments.",
-    outcome: "3× faster project delivery within the first quarter without internal hiring.",
-    quote: "Working with BBS has significantly improved our project delivery speed. Their development team feels like an extension of our own, helping us deliver quality work faster while maintaining excellent client satisfaction.",
-    caseStudyHref: "/case-studies/bvfx-digify",
-    initials: "AY",
-    photoPath: "https://res.cloudinary.com/ds6jbzjy0/image/upload/f_auto,q_auto/v1784111690/WhatsApp_Image_2026-07-15_at_3.52.05_PM_mpolbe.jpg",
-  },
-  {
-    agency: "Shivora Media",
-    founder: "Mahi",
-    city: "Bhopal",
-    whatBbsBuilt: "Complete end-to-end technical execution, deployment pipelines, and post-launch maintenance.",
-    outcome: "+40% agency client capacity by removing technical debugging overhead.",
-    quote: "BBS has helped us scale without the hassle of building an in-house development team. Their consistency, communication, and technical expertise have made them a trusted long-term partner for our agency.",
-    caseStudyHref: "/case-studies/shivora-media",
-    initials: "MH",
-    photoPath: "https://res.cloudinary.com/ds6jbzjy0/image/upload/f_auto,q_auto/v1784111688/WhatsApp_Image_2026-07-15_at_3.52.05_PM_2_dakvlf.jpg",
-  },
-  {
-    agency: "Clocked Agency",
-    founder: "Aastha",
-    city: "Delhi",
-    whatBbsBuilt: "High-performance brand websites and responsive web interfaces matching bespoke designs.",
-    outcome: "Expanded agency services to include full custom web development retainers.",
-    quote: "BBS has been instrumental in helping us deliver premium websites without expanding our internal team. Their professionalism, timely communication, and consistent quality have strengthened both our operations and client trust.",
-    caseStudyHref: "/case-studies/clocked-agency",
-    initials: "AS",
-    photoPath: "https://res.cloudinary.com/ds6jbzjy0/image/upload/f_auto,q_auto/v1784111689/WhatsApp_Image_2026-07-15_at_3.52.05_PM_1_p0hpg2.jpg",
-  },
-];
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  display: 'swap',
+})
 
-export default function Testimonials() {
-  const cards = [...PARTNERS, ...PARTNERS];
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const [isManualScroll, setIsManualScroll] = useState(false);
+function Carousel({
+  direction,
+  label,
+  children,
+}: {
+  direction: 'left' | 'right'
+  label: string
+  children: React.ReactNode
+}) {
+  const [isControlPaused, setIsControlPaused] = useState(false)
+  const [isHovered, setIsHovered] = useState(false)
+  const [isFocused, setIsFocused] = useState(false)
+  const [isTouched, setIsTouched] = useState(false)
+  const [isReducedMotion, setIsReducedMotion] = useState(false)
 
-  const handleScroll = (direction: "left" | "right") => {
-    setIsManualScroll(true);
-    if (scrollContainerRef.current) {
-      const scrollAmount = 420;
-      scrollContainerRef.current.scrollBy({
-        left: direction === "left" ? -scrollAmount : scrollAmount,
-        behavior: "smooth",
-      });
-    }
-  };
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const updatePreference = () => setIsReducedMotion(mediaQuery.matches)
+    updatePreference()
+    mediaQuery.addEventListener('change', updatePreference)
+    return () => mediaQuery.removeEventListener('change', updatePreference)
+  }, [])
+
+  const isPaused =
+    isControlPaused || isHovered || isFocused || isTouched || isReducedMotion
 
   return (
-    <section id="proof" className="bg-[#F5F2EC] py-20 sm:py-24 px-5 sm:px-8 border-t border-black/5 overflow-hidden">
+    <div
+      className="proof-carousel"
+      role="region"
+      aria-label={label}
+      tabIndex={0}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocusCapture={() => setIsFocused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+          setIsFocused(false)
+        }
+      }}
+      onPointerDown={(event) => {
+        if (event.pointerType === 'touch') setIsTouched(true)
+      }}
+      onPointerUp={() => setIsTouched(false)}
+      onPointerCancel={() => setIsTouched(false)}
+    >
+      <div
+        className={`proof-track proof-track-${direction} ${
+          isPaused ? 'proof-track-paused' : ''
+        }`}
+      >
+        {children}
+      </div>
+      <button
+        type="button"
+        onClick={() => setIsControlPaused((paused) => !paused)}
+        disabled={isReducedMotion}
+        aria-label={
+          isReducedMotion
+            ? 'Animation disabled by reduced motion preference'
+            : isControlPaused
+              ? `Play ${label}`
+              : `Pause ${label}`
+        }
+        aria-pressed={isControlPaused}
+        className="proof-pause-button"
+      >
+        {isControlPaused ? (
+          <Play aria-hidden="true" size={14} />
+        ) : (
+          <Pause aria-hidden="true" size={14} />
+        )}
+      </button>
+    </div>
+  )
+}
+
+function TestimonialCard({
+  partner,
+  duplicate = false,
+}: {
+  partner: (typeof PARTNER_TESTIMONIALS)[number]
+  duplicate?: boolean
+}) {
+  return (
+    <article
+      aria-hidden={duplicate || undefined}
+      className="proof-card"
+      style={{ width: 'min(360px, calc(100vw - 40px))' }}
+    >
+      <p className={`${playfair.className} proof-result`}>{partner.result}</p>
+      <blockquote className="proof-quote">
+        “{partner.quote}”
+      </blockquote>
+      <div className="proof-card-footer">
+        <div className="proof-person">
+          <div className="proof-avatar">
+            <Image
+              src={partner.photoPath}
+              alt={`${partner.founder}, Founder of ${partner.agency}`}
+              fill
+              sizes="48px"
+              className="object-cover"
+            />
+          </div>
+          <div>
+            <p className="proof-name">{partner.founder}</p>
+            <p className="proof-agency">{partner.agency}</p>
+          </div>
+        </div>
+        <Link
+          href={partner.caseStudyHref}
+          tabIndex={duplicate ? -1 : undefined}
+          className="proof-link"
+        >
+          Read case study
+        </Link>
+      </div>
+    </article>
+  )
+}
+
+function TestimonialSequence({ duplicate = false }: { duplicate?: boolean }) {
+  return (
+    <div
+      className="proof-sequence"
+      aria-hidden={duplicate || undefined}
+      {...(duplicate ? { inert: true } : {})}
+    >
+      {PARTNER_TESTIMONIALS.map((partner) => (
+        <TestimonialCard
+          key={`${partner.agency}-${duplicate ? 'duplicate' : 'original'}`}
+          partner={partner}
+          duplicate={duplicate}
+        />
+      ))}
+    </div>
+  )
+}
+
+export default function Testimonials() {
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false)
+
+  const toggleVideo = () => {
+    const video = videoRef.current
+    if (!video) return
+
+    if (video.paused) {
+      void video.play().catch((error) => {
+        console.error('Unable to play the agency proof video.', error)
+      })
+    } else {
+      video.pause()
+    }
+  }
+
+  return (
+    <section
+      id="proof"
+      className={`${inter.className} proof-section`}
+      aria-labelledby="agency-proof-heading"
+    >
       <style>{`
-        @keyframes proofMarquee {
-          0% {
-            transform: translateX(0%);
-          }
-          100% {
-            transform: translateX(-50%);
-          }
+        .proof-section {
+          background: #F6F4EF;
+          color: #141414;
+          padding: 48px 20px 56px;
+          overflow: hidden;
+        }
+        .proof-shell {
+          width: 100%;
+          max-width: 1136px;
+          margin: 0 auto;
+        }
+        .proof-header {
+          text-align: center;
+          margin-bottom: 32px;
+        }
+        .proof-label {
+          display: block;
+          color: #805815;
+          font-size: 11px;
+          font-weight: 800;
+          letter-spacing: .18em;
+          text-transform: uppercase;
+          margin-bottom: 12px;
+        }
+        .proof-heading {
+          color: #141414;
+          font-size: clamp(34px, 5vw, 50px);
+          line-height: 1.08;
+          letter-spacing: -.035em;
+          margin: 0;
+        }
+        .proof-subtitle {
+          color: #555B66;
+          font-size: 14px;
+          line-height: 1.6;
+          margin: 14px 0 0;
+        }
+        .proof-layout {
+          display: grid;
+          grid-template-columns: 300px minmax(0, 1fr);
+          gap: 32px;
+          align-items: start;
+        }
+        .proof-video-column {
+          display: flex;
+          justify-content: center;
+        }
+        .proof-video {
+          position: relative;
+          width: 100%;
+          max-width: 300px;
+          aspect-ratio: 9 / 16;
+          overflow: hidden;
+          border-radius: 24px;
+          background: #141414;
+        }
+        .proof-video video {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+        .proof-video video::-webkit-media-controls,
+        .proof-video video::-webkit-media-controls-enclosure {
+          display: none !important;
+        }
+        .proof-video-control {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          z-index: 3;
+          width: 56px;
+          height: 56px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          transform: translate(-50%, -50%);
+          border: 1px solid rgba(255,255,255,.5);
+          border-radius: 999px;
+          background: rgba(20,20,20,.72);
+          color: #fff;
+          opacity: 1;
+          pointer-events: auto;
+          transform: translate(-50%, -50%) scale(1);
+          transition: opacity .18s ease, transform .18s ease;
+        }
+        .proof-video.is-playing .proof-video-control {
+          opacity: 0;
+          pointer-events: none;
+          transform: translate(-50%, -50%) scale(.96);
+        }
+        .proof-video:hover .proof-video-control,
+        .proof-video:focus-within .proof-video-control {
+          opacity: 1;
+          pointer-events: auto;
+          transform: translate(-50%, -50%) scale(1);
+        }
+        .proof-video-overlay {
+          position: absolute;
+          inset: auto 0 0;
+          padding: 42px 22px 18px;
+          color: #fff;
+          background: linear-gradient(to top, rgba(20,20,20,.94), rgba(20,20,20,.1));
+          pointer-events: none;
+        }
+        .proof-video-result {
+          display: block;
+          color: #E3C27A;
+          font-size: 18px;
+          line-height: 1.25;
+          margin-bottom: 8px;
+        }
+        .proof-video-name {
+          margin: 0;
+          font-size: 12px;
+          font-weight: 800;
+          letter-spacing: .08em;
+          text-transform: uppercase;
+        }
+        .proof-video-agency {
+          margin: 3px 0 0;
+          color: rgba(255,255,255,.78);
+          font-size: 12px;
+        }
+        .proof-right {
+          min-width: 0;
+        }
+        .proof-carousel {
+          position: relative;
+          width: 100%;
+          overflow-x: auto;
+          overscroll-behavior-x: contain;
+          scrollbar-width: none;
+          mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+          -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+        }
+        .proof-carousel::-webkit-scrollbar {
+          display: none;
         }
         .proof-track {
           display: flex;
           width: max-content;
-          animation: proofMarquee 40s linear infinite;
+          will-change: transform;
+          animation-duration: 40s;
+          animation-timing-function: linear;
+          animation-iteration-count: infinite;
         }
-        .proof-track:hover {
+        .proof-track-left {
+          animation-name: proof-scroll-left;
+        }
+        .proof-track-right {
+          animation-name: proof-scroll-right;
+        }
+        .proof-track-paused {
           animation-play-state: paused;
         }
-        .proof-track.manual-mode {
-          animation: none !important;
+        .proof-sequence {
+          display: flex;
+          gap: 24px;
+          padding-right: 24px;
         }
-        .no-scrollbar::-webkit-scrollbar {
-          display: none;
+        .proof-card {
+          height: 533px;
+          flex: 0 0 auto;
+          display: flex;
+          flex-direction: column;
+          background: #fff;
+          border: 1px solid #E8E3D8;
+          border-radius: 20px;
+          padding: 24px;
+          box-sizing: border-box;
+          justify-content: space-between;
         }
-        .no-scrollbar {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
+        .proof-result {
+          color: #805815;
+          font-size: 25px;
+          line-height: 1.15;
+          margin: 0 0 16px;
+        }
+        .proof-quote {
+          color: #555B66;
+          font-size: 17px;
+          line-height: 1.55;
+          margin: 0 0 18px;
+        }
+        .proof-card-footer {
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 16px;
+          padding-top: 18px;
+          border-top: 1px solid #E8E3D8;
+        }
+        .proof-person {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+        .proof-avatar {
+          position: relative;
+          width: 48px;
+          height: 48px;
+          flex: 0 0 auto;
+          overflow: hidden;
+          border-radius: 50%;
+          background: #F6F4EF;
+        }
+        .proof-name {
+          color: #141414;
+          font-size: 13px;
+          font-weight: 800;
+          margin: 0;
+        }
+        .proof-agency {
+          color: #555B66;
+          font-size: 12px;
+          margin: 2px 0 0;
+        }
+        .proof-link {
+          display: inline-block;
+          color: #805815;
+          font-size: 12px;
+          font-weight: 800;
+          margin-top: 0;
+          flex: 0 0 auto;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+        .proof-pause-button {
+          position: absolute;
+          right: 10px;
+          bottom: 10px;
+          z-index: 2;
+          width: 32px;
+          height: 32px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          border: 1px solid #E8E3D8;
+          border-radius: 999px;
+          background: rgba(255,255,255,.94);
+          color: #805815;
+        }
+        .proof-pause-button:disabled {
+          opacity: .55;
+          cursor: not-allowed;
+        }
+        @keyframes proof-scroll-left {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+        @keyframes proof-scroll-right {
+          from { transform: translateX(-50%); }
+          to { transform: translateX(0); }
+        }
+        @media (max-width: 900px) {
+          .proof-layout {
+            grid-template-columns: 1fr;
+          }
+          .proof-video-column {
+            margin-bottom: 16px;
+          }
+          .proof-card {
+            height: auto;
+          }
+        }
+        @media (max-width: 480px) {
+          .proof-section {
+            padding: 64px 20px;
+          }
+          .proof-header {
+            margin-bottom: 36px;
+          }
+          .proof-heading {
+            font-size: 34px;
+          }
+          .proof-card {
+            padding: 22px;
+          }
+          .proof-card-footer {
+            align-items: flex-start;
+            flex-direction: column;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .proof-track {
+            animation: none !important;
+          }
         }
       `}</style>
-      <div className="max-w-7xl mx-auto">
-        {/* Header with Navigation Controls */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
-          <div className="text-left">
-            <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#C8860A] bg-[#FDF8F0] px-4 py-1.5 rounded-full border border-[rgba(200,134,10,0.2)] inline-block mb-3">
-              Agency Proof
-            </span>
-            <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-black tracking-[-0.03em] mb-4">
-              Proof From Agency Partners
-            </h2>
-            <p className="text-gray-600 max-w-xl text-sm sm:text-base leading-relaxed">
-              Real agency partnerships. Reliable execution. Complete brand protection.
-            </p>
-          </div>
 
-          {/* Left/Right Controls on the right side (Hidden on mobile, visible on md and up) */}
-          <div className="hidden md:flex items-center gap-3 self-end md:self-auto shrink-0 pb-1">
-            <button
-              onClick={() => handleScroll("left")}
-              aria-label="Previous testimonials"
-              className="w-11 h-11 rounded-full border border-[rgba(200,134,10,0.3)] bg-white/90 hover:bg-[#FDF8F0] text-[#7A5200] hover:text-[#C8860A] flex items-center justify-center shadow-sm hover:shadow transition-all duration-200 active:scale-95 cursor-pointer"
-            >
-              <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
-            </button>
-            <button
-              onClick={() => handleScroll("right")}
-              aria-label="Next testimonials"
-              className="w-11 h-11 rounded-full border border-[rgba(200,134,10,0.3)] bg-white/90 hover:bg-[#FDF8F0] text-[#7A5200] hover:text-[#C8860A] flex items-center justify-center shadow-sm hover:shadow transition-all duration-200 active:scale-95 cursor-pointer"
-            >
-              <ChevronRight className="w-5 h-5 stroke-[2.5]" />
-            </button>
-          </div>
-        </div>
-
-        {/* Carousel Container */}
-        <div
-          ref={scrollContainerRef}
-          className="relative w-full overflow-x-auto no-scrollbar [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]"
-        >
-          <div className={`proof-track gap-6 py-4 ${isManualScroll ? "manual-mode" : ""}`}>
-            {cards.map((partner, index) => (
-              <div
-                key={`${partner.agency}-${index}`}
-                className="w-[340px] sm:w-[420px] md:w-[460px] shrink-0 bg-white border border-[rgba(200,134,10,0.16)] rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-[0_2px_12px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_36px_rgba(200,134,10,0.12)] hover:-translate-y-1 transition-all duration-300 relative overflow-hidden"
-              >
-                {/* Top Accent Line */}
-                <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#A06A00] to-[#E8A020]" />
-
-                <div>
-                  {/* Agency / Founder Header */}
-                  <div className="flex items-start justify-between gap-4 mb-5">
-                    <div className="flex items-center gap-3.5">
-                      {partner.photoPath ? (
-                        <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-[rgba(200,134,10,0.4)] shadow-sm shrink-0 bg-[#FDF8F0]">
-                          <Image
-                            src={partner.photoPath}
-                            alt={`${partner.founder || "Founder"} — ${partner.agency}`}
-                            fill
-                            className="object-cover"
-                            sizes="48px"
-                          />
-                        </div>
-                      ) : (
-                        <div className="w-12 h-12 rounded-full bg-[#FDF8F0] border border-[rgba(200,134,10,0.3)] flex items-center justify-center font-bold text-[#C8860A] text-sm shrink-0">
-                          {partner.initials}
-                        </div>
-                      )}
-                      <div>
-                        <h3 className="text-base sm:text-lg font-bold text-black leading-snug">
-                          {partner.agency}
-                        </h3>
-                        <p className="text-xs text-gray-500 font-medium">
-                          {partner.founder ? `${partner.founder}, Founder` : "Founder"}
-                          {partner.city ? ` • ${partner.city}` : ""}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* What BBS Built */}
-                  <div className="mb-4 bg-[#FAF8F4] p-3.5 rounded-xl border border-[rgba(200,134,10,0.12)]">
-                    <p className="text-xs font-semibold text-[#8C6314] uppercase tracking-wider mb-1">
-                      What BBS Built
-                    </p>
-                    <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">
-                      {partner.whatBbsBuilt}
-                    </p>
-                  </div>
-
-                  {/* Attributed Outcome */}
-                  <div className="mb-4">
-                    <span className="inline-block bg-[rgba(200,134,10,0.1)] text-[#7A5200] border border-[rgba(200,134,10,0.25)] px-3 py-1 rounded-md text-xs font-bold">
-                      Result: {partner.outcome}
-                    </span>
-                  </div>
-
-                  {/* Quote */}
-                  <blockquote className="text-xs sm:text-sm text-gray-600 leading-relaxed italic border-l-2 border-[#C8860A]/40 pl-3 my-4">
-                    "{partner.quote}"
-                  </blockquote>
-                </div>
-
-                {/* Case Study Link */}
-                <div className="pt-4 border-t border-black/5 mt-2">
-                  <Link
-                    href={partner.caseStudyHref}
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#C8860A] hover:text-[#A06A00] transition-colors"
-                  >
-                    <span>Read case study</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Mandatory Consent Notice */}
-        <div className="mt-12 text-center">
-          <p className="text-xs sm:text-sm font-medium text-gray-500">
-            Agencies named here approved publication. We never name their clients.
+      <div className="proof-shell">
+        <header className="proof-header">
+          <span className="proof-label">Agency Proof</span>
+          <h2
+            id="agency-proof-heading"
+            className={`${playfair.className} proof-heading`}
+          >
+            Proof From Agency Partners
+          </h2>
+          <p className="proof-subtitle">
+            Real partnerships. Reliable execution. Complete brand protection.
           </p>
+        </header>
+
+        <div className="proof-layout">
+          <div className="proof-video-column">
+            <div
+              className={`proof-video ${isVideoPlaying ? 'is-playing' : ''}`}
+            >
+              <video
+                ref={videoRef}
+                src={VIDEO_TESTIMONIAL.src}
+                playsInline
+                preload="metadata"
+                disablePictureInPicture
+                onClick={toggleVideo}
+                onPlay={() => setIsVideoPlaying(true)}
+                onPause={() => setIsVideoPlaying(false)}
+                onEnded={() => setIsVideoPlaying(false)}
+                aria-label={`Video testimonial from ${VIDEO_TESTIMONIAL.founder}, Founder of ${VIDEO_TESTIMONIAL.agency}`}
+              />
+              <button
+                type="button"
+                onClick={toggleVideo}
+                aria-label={isVideoPlaying ? 'Pause video testimonial' : 'Play video testimonial'}
+                aria-pressed={isVideoPlaying}
+                className="proof-video-control"
+              >
+                {isVideoPlaying ? (
+                  <Pause aria-hidden="true" size={22} />
+                ) : (
+                  <Play aria-hidden="true" size={22} fill="currentColor" />
+                )}
+              </button>
+              <div className="proof-video-overlay">
+                <p className={`${playfair.className} proof-video-result`}>
+                  {VIDEO_TESTIMONIAL.result}
+                </p>
+                <p className="proof-video-name">{VIDEO_TESTIMONIAL.founder}</p>
+                <p className="proof-video-agency">
+                  Founder, {VIDEO_TESTIMONIAL.agency}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="proof-right">
+            <Carousel direction="left" label="Agency partner testimonials">
+              <TestimonialSequence />
+              <TestimonialSequence duplicate />
+            </Carousel>
+
+          </div>
         </div>
       </div>
     </section>
-  );
+  )
 }

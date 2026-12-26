@@ -1,8 +1,9 @@
 "use client";
 
 import { MessageCircle, Mail, ArrowRight, ShieldCheck } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 
 const WHATSAPP_NUMBER = "+917697339962";
 const WHATSAPP_MESSAGE =
@@ -29,6 +30,7 @@ const BUDGET_OPTIONS = [
 ];
 
 export default function ContactForm() {
+  const searchParams = useSearchParams();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -42,6 +44,17 @@ export default function ContactForm() {
   });
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+
+  useEffect(() => {
+    if (searchParams.get("intent") !== "rate-card") return;
+    const subject = searchParams.get("subject");
+    setFormData((current) => ({
+      ...current,
+      brief: subject
+        ? `Request partner rate card: ${subject}`
+        : "Request partner rate card",
+    }));
+  }, [searchParams]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,

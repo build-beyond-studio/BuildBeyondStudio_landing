@@ -52,7 +52,7 @@ const faqs: FAQItem[] = [
   },
   {
     question: "Who owns the intellectual property and source code?",
-    answer: "You receive 100% of the source code and IP when development is complete. All repositories, deployment configurations, and technical assets belong to your agency."
+    answer: "IP transfers to the agency, which passes it to the client."
   },
   {
     question: "How is quality assurance handled before delivery?",

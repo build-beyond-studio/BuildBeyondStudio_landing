@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Suspense } from 'react'
 import Header from '@/components/header'
 import Footer from '@/components/footer'
 import ContactForm from './ContactForm'
@@ -69,7 +70,9 @@ export default function ContactPage() {
 
       {/* Form & Direct Contact Block */}
       <section className="max-w-5xl mx-auto py-14 px-4 sm:px-6">
-        <ContactForm />
+        <Suspense fallback={null}>
+          <ContactForm />
+        </Suspense>
       </section>
 
       <Footer />

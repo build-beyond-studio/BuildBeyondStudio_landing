@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
     "postbuild": "node scripts/seo-check.mjs",
     "seo:check": "node scripts/check-seo.mjs",
     "start": "next start",
