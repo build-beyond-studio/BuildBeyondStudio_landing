@@ -78,6 +78,8 @@ export async function GET(request) {
         'UTM Medium',
         'UTM Campaign',
         'UTM Content',
+        'Channel',
+        'Landing Page',
         'Device'
       ];
 
@@ -101,6 +103,8 @@ export async function GET(request) {
           escapeCsvCell(lead.firstTouch?.utm_medium || lead.attribution?.utm_medium || ''),
           escapeCsvCell(lead.firstTouch?.utm_campaign || lead.attribution?.utm_campaign || ''),
           escapeCsvCell(lead.firstTouch?.utm_content || lead.attribution?.utm_content || ''),
+          escapeCsvCell(lead.channel || lead.firstTouch?.utm_source || lead.firstTouch?.src || 'direct'),
+          escapeCsvCell(lead.landing_page || lead.firstTouch?.landingUrl || ''),
           escapeCsvCell(lead.firstTouch?.device || '')
         ];
         csvRows.push(row.join(','));

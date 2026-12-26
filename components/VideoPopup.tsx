@@ -4,8 +4,29 @@ import { useState, useEffect } from "react";
 
 export default function VideoPopup() {
   const [isOpen, setIsOpen] = useState(false);
+  const [consentResolved, setConsentResolved] = useState(false);
 
   useEffect(() => {
+    const timer = window.setTimeout(() => {
+      try {
+        if (localStorage.getItem("bbs-analytics-consent")) {
+          setConsentResolved(true);
+        }
+      } catch {
+        // The popup waits until a consent choice is available.
+      }
+    }, 0);
+
+    const handleConsentChoice = () => setConsentResolved(true);
+    window.addEventListener("bbs-consent-choice", handleConsentChoice);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("bbs-consent-choice", handleConsentChoice);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!consentResolved) return;
     // Check if the user has already seen the popup in this session
     const hasSeenPopup = sessionStorage.getItem("hasSeenVideoPopup");
     if (hasSeenPopup) return;
@@ -16,7 +37,7 @@ export default function VideoPopup() {
       sessionStorage.setItem("hasSeenVideoPopup", "true");
     }, 500);
     return () => clearTimeout(timer);
-  }, []);
+  }, [consentResolved]);
 
   return (
     <>

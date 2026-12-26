@@ -2,8 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Suspense } from "react";
 import { Analytics } from "@vercel/analytics/next";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import VisitorAnalyticsTracker from "@/components/analytics/VisitorAnalyticsTracker";
+import AnalyticsConsent from "@/components/analytics/AnalyticsConsent";
+import AnalyticsRoot from "@/components/analytics/AnalyticsRoot";
 import "./globals.css";
 
 const _geist = Geist({ subsets: ["latin"] });
@@ -183,12 +184,13 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans antialiased">
+        <AnalyticsConsent />
+        <AnalyticsRoot />
         <Suspense fallback={null}>
           <VisitorAnalyticsTracker />
         </Suspense>
         {children}
         <Analytics />
-        <GoogleAnalytics gaId="G-3TCL6W82KM" />
       </body>
     </html>
   );

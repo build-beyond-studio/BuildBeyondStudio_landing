@@ -34,10 +34,6 @@ export default function FloatingQuickLinks() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const handleWhatsappClick = () => {
-    window.gtag?.('event', 'whatsapp_click', { button_location: 'bottom_nav_center' });
-  };
-
   return (
     <div className="fixed bottom-0 pb-1 left-1/2 -translate-x-1/2 z-[997] w-[98%] md:hidden flex gap-1 items-center">
       <div className="relative flex-1" ref={menuRef}>
@@ -89,7 +85,6 @@ export default function FloatingQuickLinks() {
           href="https://wa.me/917697339962?text=Hi%21%20I%20would%20like%20to%20discuss%20partnership%20opportunities%20with%20your%20agency."
           target="_blank"
           rel="noopener noreferrer"
-          onClick={handleWhatsappClick}
           className="relative flex items-center justify-center w-[60px] h-[60px] bg-green-500 text-white rounded-full shadow-[0_8px_30px_rgba(34,197,94,0.3)] transition-all duration-300 hover:bg-green-600 hover:scale-105 border-[3px] border-white"
           aria-label="Chat with us on WhatsApp"
         >
