@@ -90,7 +90,7 @@ export default function Footer() {
               <h4 className="text-white font-bold mb-4 text-base">Core Services</h4>
               <div className="flex flex-col gap-2">
                 <Link href="/white-label-web-development" className="hover:text-white transition-colors font-semibold text-[#E8A020]">White-Label Overview Pillar</Link>
-                <Link href="/white-label-web-development-uk" className="hover:text-white transition-colors text-xs text-gray-300">White-Label UK Agencies</Link>
+                <Link href="/white-label-web-development-uk" className="hover:text-white transition-colors text-xs text-gray-300">White-label web development for UK agencies</Link>
                 <Link href="/services/website-development" className="hover:text-white transition-colors">Web &amp; Web App Development</Link>
                 <Link href="/services/online-store-development" className="hover:text-white transition-colors">E-commerce &amp; Headless Stores</Link>
                 <Link href="/services/tracking-conversion-setup" className="hover:text-white transition-colors">Tracking &amp; Conversion Setup</Link>

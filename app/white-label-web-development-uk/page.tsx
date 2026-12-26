@@ -1,109 +1,154 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
+import Link from 'next/link'
 import Header from '@/components/header'
 import Footer from '@/components/footer'
-import Link from 'next/link'
-import TrackedLink from '@/components/TrackedLink'
-
-import { buildMetadata, buildBreadcrumbSchema } from '@/lib/metadata'
-import FAQSection, { FAQItem } from '@/components/FAQSection'
+import { buildBreadcrumbSchema, buildMetadata } from '@/lib/metadata'
+import { CASE_STUDIES } from '@/app/case-studies/data'
 
 export const metadata: Metadata = buildMetadata(
   '/white-label-web-development-uk',
-  'White-Label Web Dev for UK Agencies',
-  'White-label engineering for UK marketing agencies: React and Next.js builds, e-commerce, tracking, and dedicated development pods delivered under your brand.'
+  'UK White-Label Web Development Partner',
+  'White-label web development for UK agencies. Next.js sites, stores and apps under your brand, delivered in UK hours. NDA first, full IP handover.'
 )
 
-const serviceSchema = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "name": "White-Label Web Development Services for UK Agencies",
-  "serviceType": "White-Label Web Development",
-  "provider": {
-    "@type": "Organization",
-    "name": "Build Beyond Studio",
-    "url": "https://buildbeyondstudio.com"
+const LAST_UPDATED = '2026-12-26'
+
+const faqs = [
+  {
+    question: 'How much time overlaps with UK hours?',
+    answer:
+      'The team works 11:00-19:00 IST. The live UK window is 14:30-19:00 IST, which is 9:00-13:30 GMT or 10:00-14:30 BST. That window is reserved for calls, standups, and feedback. The earlier IST periods are used for build and QA, plus a status update or Loom before the UK workday starts.',
   },
-  "areaServed": "GB",
-  "description": "White-label engineering partner for UK marketing agencies. Custom React and Next.js builds, e-commerce, tracking setups, and dedicated pods delivered under your agency brand."
+  {
+    question: 'Do you sign a UK GDPR DPA?',
+    answer:
+      'Yes. We sign UK GDPR data-processing agreements on request. The DPA is available when the agency needs it for its project or review process. NDA protection is also part of the agency-partner workflow before project details are shared for review.',
+  },
+  {
+    question: 'Do you sign NDAs?',
+    answer:
+      'Yes. NDA first is the working rule. The NDA is signed before project details are shared, keeping the agency’s brief and client context protected. The agency keeps its brand and client-facing role while BBS handles the technical delivery for the project.',
+  },
+  {
+    question: 'Can you quote and invoice in GBP?',
+    answer:
+      'Yes. We quote and invoice UK agencies in GBP. The agency-partner pricing is quoted per project, with no published prices or price ranges. The quote is shaped by scope, pages or features, integrations, and timeline, so the agency keeps its own margin.',
+  },
+  {
+    question: 'How fast can a project start and finish?',
+    answer:
+      'The project schedule is quoted per project. The listed finish timelines are 3-7 days for a 5-page website, 7-10 days for an e-commerce store, and 15-20 days for a custom app. Scope, pages or features, integrations, and timeline determine the project-specific quote.',
+  },
+  {
+    question: 'Who owns the code?',
+    answer:
+      'IP transfers to the agency, who passes it to the client. The agency receives the project IP and then passes it to the client. This is the handover model for the engagement, with the agency keeping the brand and client-facing relationship.',
+  },
+  {
+    question: 'What support is available after launch?',
+    answer:
+      'After launch, BBS provides 1 month of free maintenance and full support. Support requests are answered within 24 hours. This period follows launch and gives the agency a defined window for maintenance and support on the handed-over project after launch.',
+  },
+] as const
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': 'https://buildbeyondstudio.com/white-label-web-development-uk#service',
+  name: 'White-Label Web Development for UK Agencies',
+  serviceType: 'White-Label Web Development',
+  provider: {
+    '@id': 'https://buildbeyondstudio.com/#organization',
+  },
+  areaServed: 'United Kingdom',
+  description:
+    'B2B agency-partner web development for UK marketing agencies, delivered from an India studio in UK hours.',
+  dateModified: LAST_UPDATED,
+}
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
 }
 
 const breadcrumbSchema = buildBreadcrumbSchema([
   { name: 'Home', path: '/' },
-  { name: 'Services', path: '/services' },
-  { name: 'White-Label Web Development UK', path: '/white-label-web-development-uk' },
+  {
+    name: 'White-Label Web Development for UK Agencies',
+    path: '/white-label-web-development-uk',
+  },
 ])
 
-const faqs: FAQItem[] = [
+const serviceLinks = [
   {
-    question: "How does BBS work with UK marketing agencies?",
-    answer: "We act as your white-label technical development partner. Your agency manages client communication, project scoping, and branding. We build the solution under an NDA, provide weekly progress updates with a staging link, test thoroughly, and transfer 100% code and IP upon completion."
+    title: 'Website development',
+    href: '/services/website-development',
+    description:
+      'Custom marketing sites, landing pages, portals, and web applications built from approved designs or briefs.',
   },
   {
-    question: "Do you ever contact our UK clients directly?",
-    answer: "We do not contact your clients unless you ask us to. Your agency retains complete ownership of client communication and relationships."
+    title: 'Online store development',
+    href: '/services/online-store-development',
+    description:
+      'Shopify, WooCommerce, and headless commerce with catalog, checkout, payments, and integrations.',
   },
   {
-    question: "What are your payment terms for UK agency projects?",
-    answer: "Your first project: no upfront payment. You pay after delivery, once you are satisfied. After that, projects are billed 50% in advance and 50% on completion."
+    title: 'Tracking and conversion setup',
+    href: '/services/tracking-conversion-setup',
+    description:
+      'GA4, Tag Manager, Meta Conversions API, ecommerce events, and server-side tracking setup.',
   },
   {
-    question: "How do you handle project updates and communication?",
-    answer: "We respond within 24 hours. During active development, you get a weekly progress update with a staging link so you and your client can review working milestones."
+    title: 'Dedicated development pod',
+    href: '/services/dedicated-development-pod',
+    description:
+      'An agile engineering pod for ongoing agency backlog, sprint cycles, demos, and QA.',
   },
   {
-    question: "Who owns the intellectual property and source code?",
-    answer: "IP transfers to the agency, which passes it to the client."
+    title: 'Website and app maintenance',
+    href: '/services/website-app-maintenance',
+    description:
+      'Monitoring, patches, updates, bug fixes, deployment checks, and technical care under an agreed scope.',
   },
-  {
-    question: "How is quality assurance handled before delivery?",
-    answer: "Every build is tested by our QA testers before delivery. We run multi-device checks, cross-browser validation, and performance tests before any staging preview is shared."
-  }
-]
+] as const
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": faqs.map((f) => ({
-    "@type": "Question",
-    "name": f.question,
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": f.answer
-    }
-  }))
-}
+const ukHours = [
+  {
+    period: '11:00-13:30 IST',
+    ukTime: '05:30-08:00 GMT / 06:30-09:00 BST',
+    work: 'Build and QA',
+  },
+  {
+    period: '13:30-14:30 IST',
+    ukTime: '08:00-09:00 GMT / 09:00-10:00 BST',
+    work: 'Status update or Loom before the UK starts',
+  },
+  {
+    period: '14:30-19:00 IST',
+    ukTime: '09:00-13:30 GMT / 10:00-14:30 BST',
+    work: 'Live UK window: calls, standups, feedback',
+  },
+] as const
 
-const CORE_SERVICES = [
-  {
-    title: "React & Next.js Development",
-    href: "/services/react-nextjs-development",
-    desc: "Modern, high-performance web applications, marketing sites, and client portals built on React and Next.js."
-  },
-  {
-    title: "Website Development",
-    href: "/services/website-development",
-    desc: "Custom marketing websites and business platforms built to your agency's Figma specifications and design systems."
-  },
-  {
-    title: "E-commerce & Headless Stores",
-    href: "/services/online-store-development",
-    desc: "Fast, conversion-focused online stores built on Shopify, WooCommerce, or modern headless commerce stacks."
-  },
-  {
-    title: "Tracking & Conversion Setup",
-    href: "/services/tracking-conversion-setup",
-    desc: "Accurate server-side GA4, Google Tag Manager, Meta Pixel, and Conversions API setups tested and verified."
-  },
-  {
-    title: "Dedicated Development Pod",
-    href: "/services/dedicated-development-pod",
-    desc: "A dedicated engineering team aligned with your agency sprints for ongoing client work and continuous capacity."
-  },
-  {
-    title: "Website & App Maintenance",
-    href: "/services/website-app-maintenance",
-    desc: "Ongoing security patching, core updates, performance monitoring, and bug fixes under structured SLAs."
-  },
+const timelines = [
+  { project: '5-page website', timeline: '3-7 days' },
+  { project: 'E-commerce store', timeline: '7-10 days' },
+  { project: 'Custom app', timeline: '15-20 days' },
+] as const
+
+const proofStudies = [
+  CASE_STUDIES.find((study) => study.slug === 'techtastefood')!,
+  CASE_STUDIES.find((study) => study.slug === 'shivora-media')!,
+  CASE_STUDIES.find((study) => study.slug === 'bvfx-digify')!,
 ]
 
 export default function WhiteLabelWebDevelopmentUkPage() {
@@ -115,230 +160,272 @@ export default function WhiteLabelWebDevelopmentUkPage() {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <Header />
 
-      <section className="max-w-4xl mx-auto pt-24 pb-16 px-4 sm:px-6">
-        {/* Breadcrumb links */}
-        <div className="mb-6 text-xs text-gray-500 flex items-center gap-2">
-          <Link href="/" className="hover:text-black transition-colors">Home</Link>
-          <span>/</span>
-          <Link href="/services" className="hover:text-black transition-colors">Services</Link>
-          <span>/</span>
-          <span className="text-[#C8860A] font-medium">White-Label Web Development UK</span>
+      <article className="max-w-5xl mx-auto px-4 sm:px-6 pt-24 pb-20">
+        <div className="mb-5 text-xs text-gray-500">
+          <Link href="/" className="hover:text-black">Home</Link>
+          <span aria-hidden="true"> / </span>
+          <span className="text-[#C8860A]">White-Label Web Development for UK Agencies</span>
         </div>
 
-        {/* Eyebrow */}
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[rgba(200,134,10,0.3)] bg-white/70 mb-5">
-          <span className="text-[11px] font-bold tracking-[0.16em] text-[#C8860A] uppercase">
-            UK Agency Partner • White-Label Engineering
-          </span>
-        </div>
-
-        {/* H1 */}
-        <h1 className="text-3xl sm:text-5xl font-black text-black mb-6 tracking-tight leading-[1.12]">
+        <h1 className="text-4xl sm:text-6xl font-black tracking-tight leading-[1.08] mb-6">
           White-Label Web Development for UK Marketing Agencies
         </h1>
 
-        {/* Short Answer Block */}
-        <div className="bg-white border-l-4 border-[#C8860A] p-5 sm:p-6 rounded-r-2xl border-y border-r border-[rgba(200,134,10,0.15)] mb-10 shadow-sm">
-          <p className="text-base sm:text-lg text-gray-800 leading-relaxed font-normal">
-            Build Beyond Studio is the white-label engineering partner behind growing UK marketing, creative, and digital agencies. We build bespoke React and Next.js sites, e-commerce storefronts, web applications, and analytics pipelines behind your brand. We sign an NDA upfront, transfer 100% IP ownership, and operate as your silent technical delivery team.
-          </p>
-        </div>
+        <p className="text-lg sm:text-xl leading-relaxed text-gray-700 max-w-4xl">
+          Build Beyond Studio is an India-based agency-partner for UK marketing agencies.
+          We deliver technical work from our India studio under your agency brand, while
+          your agency keeps the client relationship and margin. The stack is Next.js +
+          MERN, and every project is quoted per project.
+        </p>
 
-        {/* Primary CTA button */}
-        <div className="mb-14">
+        <div className="mt-8 flex flex-wrap items-center gap-4">
           <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 text-white px-8 py-3.5 rounded-xl font-bold text-sm transition-all duration-300"
-            style={{
-              background: 'linear-gradient(135deg, #A06A00 0%, #C8860A 60%, #E8A020 100%)',
-              boxShadow: '0 4px 18px rgba(200,134,10,0.32)',
-            }}
+            href="/contact?intent=rate-card&source=uk&subject=Partner%20rate%20card"
+            className="inline-flex items-center justify-center rounded-xl bg-[#C8860A] px-7 py-3.5 text-sm font-bold text-white hover:bg-[#A06A00]"
           >
-            <span>Discuss a Project Brief</span>
-            <span aria-hidden="true">→</span>
+            Request our partner rate card
           </Link>
+          <span className="text-sm text-gray-500">Last updated: {LAST_UPDATED}</span>
         </div>
 
-        {/* Core Services */}
-        <div className="mb-16">
-          <h2 className="text-xs font-bold text-[#A06A00] uppercase tracking-widest mb-3">
-            Core Capabilities
+        <section className="mt-16">
+          <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-5">
+            What white-label web development for UK agencies means
           </h2>
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-black mb-4">
-            Engineering Disciplines We Deliver for UK Agencies
-          </h3>
-          <p className="text-gray-600 leading-relaxed mb-6">
-            From design-to-code implementations to headless e-commerce and server-side tracking, BBS manages full-cycle development under your agency brand.
+          <p className="text-base sm:text-lg leading-relaxed text-gray-700">
+            White-label web development lets a UK marketing agency offer websites,
+            e-commerce stores, and custom apps without adding an internal development
+            team. BBS handles the technical delivery, and the agency stays in control of
+            the client-facing relationship.
           </p>
+          <p className="mt-4 text-base sm:text-lg leading-relaxed text-gray-700">
+            This model is for agency owners who want to keep their brand and margin.
+            The agency receives the IP transfer and passes it to the client. The project
+            is quoted per project, so the agency keeps its own commercial model.
+          </p>
+          <p className="mt-4 text-base sm:text-lg leading-relaxed text-gray-700">
+            The arrangement is B2B and agency-partner based. It is not a public price
+            catalogue. BBS supplies the technical delivery, while the agency keeps the
+            brand and margin that belong to its own client-facing offer.
+          </p>
+          <div className="mt-6 rounded-2xl border border-[#C8860A]/30 bg-[#FDF8F0] p-6">
+            <p className="text-base leading-relaxed text-gray-700">
+              For the broader agency-partner model, read our{' '}
+              <Link href="/white-label-web-development" className="font-bold text-[#A06A00] underline">
+                white-label web development
+              </Link>{' '}
+              page.
+            </p>
+          </div>
+        </section>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {CORE_SERVICES.map((svc) => (
+        <section className="mt-16">
+          <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-5">
+            Why UK agencies use an India-based partner
+          </h2>
+          <p className="text-base sm:text-lg leading-relaxed text-gray-700">
+            The agency-partner model changes the cost structure from an internal payroll
+            decision to a project quote. An agency can use technical capacity when a
+            project needs it, without hiring an in-house team.
+          </p>
+          <p className="mt-4 text-base sm:text-lg leading-relaxed text-gray-700">
+            The partner model also gives an agency room to take on a website, store,
+            custom app, tracking setup, or maintenance need without carrying permanent
+            delivery capacity. BBS provides the technical work; the agency keeps the
+            brand, client relationship, and margin.
+          </p>
+          <p className="mt-4 text-base sm:text-lg leading-relaxed text-gray-700">
+            Capacity can be used for a project or a dedicated development pod. The
+            agency avoids hiring a permanent technical team, while the quoted scope
+            continues to define the delivery work.
+          </p>
+        </section>
+
+        <section className="mt-16">
+          <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-5">
+            UK-hours delivery
+          </h2>
+          <p className="text-base sm:text-lg leading-relaxed text-gray-700 mb-6">
+            The team works 11:00-19:00 IST. The schedule uses the morning for build and
+            QA, sends a status update or Loom before the UK starts, and reserves the
+            overlap for live UK conversations.
+          </p>
+          <div className="overflow-x-auto rounded-2xl border border-black/10 bg-white">
+            <table className="w-full min-w-[720px] border-collapse text-left">
+              <thead>
+                <tr className="border-b border-black/10 bg-[#FAF8F4]">
+                  <th scope="col" className="p-5">IST period</th>
+                  <th scope="col" className="p-5">UK time</th>
+                  <th scope="col" className="p-5">Delivery focus</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ukHours.map((row) => (
+                  <tr key={row.period} className="border-b border-black/10 last:border-0">
+                    <th scope="row" className="p-5 font-semibold">{row.period}</th>
+                    <td className="p-5 text-gray-700">{row.ukTime}</td>
+                    <td className="p-5 text-gray-700">{row.work}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="mt-16">
+          <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-5">
+            What we build
+          </h2>
+          <p className="text-base sm:text-lg leading-relaxed text-gray-700 mb-6">
+            The five linked services describe the exact scope. The delivery stack is
+            Next.js + MERN.
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {serviceLinks.map((service) => (
               <Link
-                key={svc.href}
-                href={svc.href}
-                className="p-5 rounded-xl bg-white border border-[rgba(200,134,10,0.16)] hover:border-[rgba(200,134,10,0.4)] hover:shadow-md transition-all group flex flex-col justify-between"
+                key={service.href}
+                href={service.href}
+                className="rounded-2xl border border-black/10 bg-white p-5 hover:border-[#C8860A]"
               >
-                <div>
-                  <h4 className="font-bold text-black text-base group-hover:text-[#C8860A] transition-colors mb-2">
-                    {svc.title}
-                  </h4>
-                  <p className="text-xs text-gray-600 leading-relaxed">
-                    {svc.desc}
-                  </p>
-                </div>
-                <div className="mt-4 text-xs font-bold text-[#C8860A] flex items-center gap-1">
-                  <span>Explore capability</span>
-                  <span>→</span>
-                </div>
+                <h3 className="text-lg font-bold mb-2">{service.title}</h3>
+                <p className="text-sm leading-relaxed text-gray-600">{service.description}</p>
               </Link>
             ))}
           </div>
-        </div>
+        </section>
 
-        {/* How Agencies Work With BBS */}
-        <div className="mb-16">
-          <h2 className="text-xs font-bold text-[#A06A00] uppercase tracking-widest mb-3">
-            Working Together
+        <section className="mt-16">
+          <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-5">
+            Timelines
           </h2>
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-black mb-4">
-            How UK Agencies Partner With BBS Under Their Own Brand
-          </h3>
-          <p className="text-gray-600 leading-relaxed mb-6">
-            Our structured delivery workflow ensures your account managers maintain full client control with clear milestone visibility.
+          <p className="text-base sm:text-lg leading-relaxed text-gray-700 mb-6">
+            The project type sets the listed schedule. Scope, pages or features,
+            integrations, and timeline determine the project-specific quote.
           </p>
+          <div className="overflow-x-auto rounded-2xl border border-black/10 bg-white">
+            <table className="w-full min-w-[540px] border-collapse text-left">
+              <thead>
+                <tr className="border-b border-black/10 bg-[#FAF8F4]">
+                  <th scope="col" className="p-5">Project type</th>
+                  <th scope="col" className="p-5">Timeline</th>
+                </tr>
+              </thead>
+              <tbody>
+                {timelines.map((row) => (
+                  <tr key={row.project} className="border-b border-black/10 last:border-0">
+                    <th scope="row" className="p-5 font-semibold">{row.project}</th>
+                    <td className="p-5 text-gray-700">{row.timeline}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-          <div className="space-y-4">
-            {[
-              {
-                step: '01',
-                title: 'Briefing & Mutual NDA',
-                desc: 'You share your Figma files, project specifications, or client requirements. We sign an NDA before receiving proprietary details. We respond within 24 hours.'
-              },
-              {
-                step: '02',
-                title: 'Architecture & Fixed Quote',
-                desc: 'We map out data models, third-party integrations, and milestone timelines, providing an itemised fixed quote based on the approved scope.'
-              },
-              {
-                step: '03',
-                title: 'Sprint Development & Weekly Previews',
-                desc: 'Our engineering team develops the solution. You get a weekly progress update with a staging link. Every build is tested by our QA testers before delivery.'
-              },
-              {
-                step: '04',
-                title: 'Handover & 100% IP Ownership',
-                desc: 'You receive 100% of the source code and IP when development is complete. We transfer all code, repository access, and technical documentation under your agency brand.'
-              },
-            ].map((item) => (
-              <div key={item.step} className="flex gap-4 p-5 rounded-2xl bg-white border border-[rgba(200,134,10,0.14)] shadow-sm">
-                <span className="text-[#C8860A] font-mono text-base font-bold pt-0.5 shrink-0">{item.step}</span>
-                <div>
-                  <h4 className="font-bold text-black mb-1 text-base">{item.title}</h4>
-                  <p className="text-gray-600 text-sm leading-relaxed">{item.desc}</p>
+        <section className="mt-16">
+          <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-5">
+            GBP billing, NDA, UK GDPR DPA, IP and handover, and support
+          </h2>
+          <p className="text-base sm:text-lg leading-relaxed text-gray-700">
+            BBS quotes and invoices UK agencies in GBP. Agency-partner pricing is quoted
+            per project, and the agency keeps its margin. There are no published prices
+            or price ranges. Scope, pages or features, integrations, and timeline are the
+            project quote drivers.
+          </p>
+          <p className="mt-4 text-base sm:text-lg leading-relaxed text-gray-700">
+            NDA first protects the project details. We sign UK GDPR data-processing
+            agreements on request. The agency keeps its brand and client-facing role
+            throughout the engagement.
+          </p>
+          <p className="mt-4 text-base sm:text-lg leading-relaxed text-gray-700">
+            GBP billing keeps the agency-partner quote and invoice in the currency
+            specified for UK agencies. The quote remains project-specific because
+            scope, pages or features, integrations, and timeline are reviewed
+            together.
+          </p>
+          <p className="mt-4 text-base sm:text-lg leading-relaxed text-gray-700">
+            IP transfers to the agency, who passes it to the client. The agency receives
+            the project IP and then passes it to the client. After launch, BBS provides
+            1 month of free maintenance and full support, with support requests answered
+            within 24 hours.
+          </p>
+        </section>
+
+        <section className="mt-16">
+          <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-5">
+            Agency partner projects
+          </h2>
+          <p className="text-base sm:text-lg leading-relaxed text-gray-700 mb-6">
+            The partner record includes 20+ agencies across India, including Mumbai,
+            Bhopal, Delhi, Bhilai, Raipur, and Bangalore. These three case studies are
+            agency partner projects and use the facts already published on their pages.
+          </p>
+          <div className="grid gap-5 md:grid-cols-3">
+            {proofStudies.map((study) => (
+              <Link
+                key={study.slug}
+                href={`/case-studies/${study.slug}`}
+                className="rounded-2xl border border-black/10 bg-white p-5 hover:border-[#C8860A]"
+              >
+                <div className="flex items-center gap-3 mb-4">
+                  <Image
+                    src={study.photoPath}
+                    alt={`${study.founder}, Founder of ${study.client}`}
+                    width={56}
+                    height={56}
+                    sizes="56px"
+                    className="h-14 w-14 rounded-full object-cover"
+                  />
+                  <div>
+                    <h3 className="font-bold">{study.client}</h3>
+                    <p className="text-xs text-gray-500">{study.founder}, Founder</p>
+                  </div>
                 </div>
-              </div>
+                <p className="text-sm font-bold text-[#A06A00]">{study.resultStat}</p>
+                <p className="mt-3 text-sm leading-relaxed text-gray-600">“{study.quote}”</p>
+              </Link>
             ))}
           </div>
-        </div>
+        </section>
 
-        {/* Principles & Trust Points */}
-        <div className="mb-16 bg-white p-6 sm:p-8 rounded-2xl border border-[rgba(200,134,10,0.16)] shadow-sm">
-          <h2 className="text-xs font-bold text-[#A06A00] uppercase tracking-widest mb-2">
-            Trust & Partnership
-          </h2>
-          <h3 className="text-xl sm:text-2xl font-bold text-black mb-4">
-            Built Strictly for Agency Protection
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-gray-700">
-            <div className="flex gap-2.5">
-              <span className="text-[#C8860A] font-bold">✓</span>
-              <div><strong className="text-black">Zero Direct Client Contact:</strong> We do not contact your clients unless you ask us to. Your agency leads all client-facing conversations.</div>
-            </div>
-            <div className="flex gap-2.5">
-              <span className="text-[#C8860A] font-bold">✓</span>
-              <div><strong className="text-black">100% IP & Code Ownership:</strong> You receive 100% of the source code and IP when development is complete.</div>
-            </div>
-            <div className="flex gap-2.5">
-              <span className="text-[#C8860A] font-bold">✓</span>
-              <div><strong className="text-black">QA Verified Delivery:</strong> Every build is tested by our QA testers before delivery across devices and browsers.</div>
-            </div>
-            <div className="flex gap-2.5">
-              <span className="text-[#C8860A] font-bold">✓</span>
-              <div><strong className="text-black">Predictable Communication:</strong> We respond within 24 hours. You get a weekly progress update with a staging link.</div>
-            </div>
+        <section className="mt-16">
+          <h2 className="text-3xl sm:text-4xl font-black tracking-tight mb-6">FAQ</h2>
+          <div className="space-y-4">
+            {faqs.map((faq) => (
+              <details key={faq.question} className="rounded-2xl border border-black/10 bg-white p-5">
+                <summary className="cursor-pointer text-lg font-bold">{faq.question}</summary>
+                <p className="mt-4 leading-relaxed text-gray-700">{faq.answer}</p>
+              </details>
+            ))}
           </div>
-        </div>
+        </section>
 
-        {/* Payment Policy */}
-        <div className="mb-16 bg-[#FAF9F5] border border-[rgba(200,134,10,0.18)] rounded-3xl p-8 sm:p-10 shadow-sm">
-          <h2 className="text-xs font-bold text-[#A06A00] uppercase tracking-widest mb-2">
-            Payment Terms
+        <section className="mt-16 rounded-3xl bg-black p-8 sm:p-10 text-white">
+          <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
+            Request our partner rate card
           </h2>
-          <h3 className="text-xl sm:text-2xl font-black text-black tracking-tight mb-3">
-            Low-Risk Commercial Model for Your Agency
-          </h3>
-          <div className="space-y-3 text-sm text-gray-700 leading-relaxed font-light">
-            <p className="font-semibold text-black">
-              Your first project: no upfront payment. You pay after delivery, once you are satisfied.
-            </p>
-            <p>
-              After that, projects are billed 50% in advance and 50% on completion.
-            </p>
-            <p className="text-xs text-gray-500 pt-2 border-t border-black/5">
-              You set your own retail pricing for your UK clients, bill them on your terms, and retain your full gross margin. For specific project scopes, we provide itemised partner estimates.
-            </p>
-          </div>
-          <div className="mt-4">
-            <Link
-              href="/pricing-model"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C8860A] hover:text-[#A06A00] transition-colors"
-            >
-              <span>Read our complete pricing model</span>
-              <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-        </div>
-
-        {/* Final CTA Banner */}
-        <div className="bg-[#0A0A0A] rounded-[24px] sm:rounded-[32px] p-8 md:p-12 text-white relative overflow-hidden shadow-2xl border border-white/5 text-center sm:text-left">
-          <div className="absolute -top-32 -right-32 w-[400px] h-[400px] bg-[#C8860A] rounded-full mix-blend-screen filter blur-[100px] opacity-[0.12] pointer-events-none" />
-          <h2 className="text-2xl sm:text-3xl font-black mb-3 text-white tracking-tight relative z-10">
-            Scale Your Agency&apos;s Development Capacity
-          </h2>
-          <p className="text-gray-400 text-sm sm:text-base mb-6 leading-relaxed font-light relative z-10 max-w-xl">
-            Share your project brief with BBS under an NDA. We respond within 24 hours with an itemised partner quote and timeline.
+          <p className="mt-4 max-w-3xl leading-relaxed text-gray-300">
+            Keep your agency brand and margin while BBS delivers the technical work from
+            our India studio. Request the partner rate card for a project-specific GBP
+            quote based on scope, pages or features, integrations, and timeline.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 relative z-10">
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center gap-2 bg-[#C8860A] text-white px-8 py-3.5 rounded-xl hover:bg-[#A06A00] transition-all font-bold text-sm"
-              style={{ boxShadow: '0 4px 16px rgba(200,134,10,0.25)' }}
-            >
-              <span>Send a Project Brief</span>
-              <span aria-hidden="true">→</span>
-            </Link>
-            <TrackedLink
-              href="https://wa.me/917697339962?text=Hi!%20I%20run%20a%20UK%20agency%20and%20I%27d%20like%20to%20discuss%20a%20white-label%20web%20project%20with%20BBS."
-              eventName="whatsapp_click"
-              eventParams={{ button_location: 'white_label_uk_cta' }}
-              className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white border border-white/15 px-8 py-3.5 rounded-xl transition-all font-bold text-sm"
-            >
-              <span>Chat on WhatsApp</span>
-            </TrackedLink>
-          </div>
-        </div>
-      </section>
+          <Link
+            href="/contact?intent=rate-card&source=uk&subject=Partner%20rate%20card"
+            className="mt-7 inline-flex rounded-xl bg-[#C8860A] px-7 py-3.5 text-sm font-bold text-white hover:bg-[#A06A00]"
+          >
+            Request our partner rate card
+          </Link>
+        </section>
+      </article>
 
-      {/* FAQs */}
-      <FAQSection faqs={faqs} title="White-Label Web Development FAQs for UK Agencies" />
       <Footer />
     </main>
   )
