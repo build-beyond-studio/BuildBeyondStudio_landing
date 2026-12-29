@@ -16,12 +16,12 @@ export default function Footer() {
           </p>
 
           {/* Social Handles */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-12">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-4 mb-12">
             <a
               href="https://www.linkedin.com/company/buildbeyondstudio/"
               target="_blank"
               rel="noopener me"
-              className="flex items-center gap-3 text-gray-400 hover:text-[#E8A020] transition-colors group"
+              className="flex items-center gap-3 text-gray-400 hover:text-[#E8A020] transition-colors group whitespace-nowrap"
             >
               <svg
                 className="w-6 h-6 group-hover:scale-110 transition-transform"
@@ -37,7 +37,7 @@ export default function Footer() {
               href="https://www.linkedin.com/in/ankush-kumar-gupta-191b923b1/"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 text-gray-400 hover:text-[#E8A020] transition-colors group"
+              className="flex items-center gap-3 text-gray-400 hover:text-[#E8A020] transition-colors group whitespace-nowrap"
             >
               <svg
                 className="w-6 h-6 group-hover:scale-110 transition-transform"
@@ -53,7 +53,7 @@ export default function Footer() {
               href="https://github.com/buildbeyondstudio"
               target="_blank"
               rel="noopener me"
-              className="flex items-center gap-3 text-gray-400 hover:text-[#E8A020] transition-colors group"
+              className="flex items-center gap-3 text-gray-400 hover:text-[#E8A020] transition-colors group whitespace-nowrap"
             >
               <svg
                 className="w-6 h-6 group-hover:scale-110 transition-transform"
@@ -69,7 +69,7 @@ export default function Footer() {
               href="https://www.goodfirms.co/company/build-beyond-studio"
               target="_blank"
               rel="noopener me"
-              className="text-gray-400 hover:text-[#E8A020] transition-colors font-medium"
+              className="text-gray-400 hover:text-[#E8A020] transition-colors font-medium whitespace-nowrap"
             >
               GoodFirms
             </a>
@@ -78,7 +78,7 @@ export default function Footer() {
               href="https://clutch.co/profile/build-beyond-studio"
               target="_blank"
               rel="noopener me"
-              className="text-gray-400 hover:text-[#E8A020] transition-colors font-medium"
+              className="text-gray-400 hover:text-[#E8A020] transition-colors font-medium whitespace-nowrap"
             >
               Clutch
             </a>
@@ -87,7 +87,7 @@ export default function Footer() {
               href="https://dev.to/buildbeyondstudio"
               target="_blank"
               rel="noopener me"
-              className="text-gray-400 hover:text-[#E8A020] transition-colors font-medium"
+              className="text-gray-400 hover:text-[#E8A020] transition-colors font-medium whitespace-nowrap"
             >
               DEV Community
             </a>
@@ -96,7 +96,7 @@ export default function Footer() {
               href="https://maps.app.goo.gl/YkMpwStctPzsLB7w7"
               target="_blank"
               rel="noopener me"
-              className="text-gray-400 hover:text-[#E8A020] transition-colors font-medium"
+              className="text-gray-400 hover:text-[#E8A020] transition-colors font-medium whitespace-nowrap"
             >
               Google Maps
             </a>
@@ -105,7 +105,7 @@ export default function Footer() {
               href="https://www.instagram.com/buildbeyondstudio/"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 text-gray-400 hover:text-[#E8A020] transition-colors group"
+              className="flex items-center gap-3 text-gray-400 hover:text-[#E8A020] transition-colors group whitespace-nowrap"
             >
               <svg
                 className="w-6 h-6 group-hover:scale-110 transition-transform"

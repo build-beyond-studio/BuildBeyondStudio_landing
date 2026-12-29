@@ -1,0 +1,166 @@
+.section {
+  min-height: 760px;
+  margin-top: 64px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #f4f2ed;
+  font-family: Geist, system-ui, sans-serif;
+  color: #0a0a0a;
+  padding: 24px 40px 6px;
+}
+
+.desktop {
+  display: block;
+}
+
+.mobile {
+  display: none;
+}
+
+.paper {
+  transition:
+    transform 0.4s cubic-bezier(0.3, 1.7, 0.5, 1),
+    box-shadow 0.4s;
+}
+
+.step:hover .paper,
+.step:focus-visible .paper {
+  transform: rotate(0) translateY(-8px) !important;
+  box-shadow: 0 28px 40px -22px rgba(60, 45, 15, 0.45);
+}
+
+.walk {
+  transition:
+    left 0.8s cubic-bezier(0.5, 0, 0.3, 1),
+    top 0.8s cubic-bezier(0.5, 0, 0.3, 1),
+    width 0.8s,
+    height 0.8s;
+}
+
+.bob {
+  animation: none;
+}
+
+.visible .bob {
+  animation: bob 2.6s ease-in-out infinite;
+}
+
+.stamp {
+  animation: none;
+}
+
+.visible .stamp {
+  animation: stamp 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.7s backwards;
+}
+
+.sign {
+  stroke-dasharray: 220;
+  animation: none;
+}
+
+.visible .sign {
+  animation: sign 1s ease-out 0.1s backwards;
+}
+
+.in {
+  animation: none;
+}
+
+.visible .in {
+  animation: in 0.45s ease-out backwards;
+}
+
+.grow {
+  animation: none;
+}
+
+.visible .grow {
+  animation: grow 1.4s ease-out backwards;
+}
+
+.pulse {
+  animation: none;
+}
+
+.visible .pulse {
+  animation: pulse 1.8s ease-out infinite;
+}
+
+@keyframes bob {
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(2.4) rotate(-25deg);
+  }
+}
+
+@keyframes sign {
+  from {
+    stroke-dashoffset: 220;
+  }
+}
+
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}
+
+@keyframes grow {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(188, 138, 54, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(188, 138, 54, 0);
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    min-height: 844px;
+    margin-top: 48px;
+    padding: 14px 14px 4px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .desktop {
+    display: none;
+  }
+
+  .mobile {
+    display: flex;
+    flex-direction: column;
+    min-height: 826px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper,
+  .walk {
+    transition: none;
+  }
+
+
+  .visible .bob,
+  .visible .stamp,
+  .visible .sign,
+  .visible .in,
+  .visible .grow,
+  .visible .pulse {
+    animation: none;
+  }
+}
